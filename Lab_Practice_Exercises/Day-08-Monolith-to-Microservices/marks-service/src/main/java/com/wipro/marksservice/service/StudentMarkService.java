@@ -1,0 +1,3 @@
+package com.wipro.marksservice.service;
+import com.wipro.marksservice.entity.StudentMark; import com.wipro.marksservice.repository.StudentMarkRepository; import org.springframework.stereotype.Service; import java.util.List; import java.util.Optional;
+@Service public class StudentMarkService { private final StudentMarkRepository repository; public StudentMarkService(StudentMarkRepository repository){this.repository=repository;} public List<StudentMark> findAll(){return repository.findAll();} public Optional<StudentMark> findById(Long id){return repository.findById(id);} public StudentMark save(StudentMark value){return repository.save(value);} public boolean delete(Long id){if(!repository.existsById(id))return false;repository.deleteById(id);return true;} }

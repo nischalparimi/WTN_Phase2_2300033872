@@ -1,0 +1,30 @@
+﻿# Java / Maven
+target/
+*.class
+*.log
+.idea/
+.vscode/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Local secrets and machine settings
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Genuine captures only; keep each lab's screenshots folder in git by documenting captures there
+
+# H2 local database files
+data/
+*.mv.db
+*.trace.db
+

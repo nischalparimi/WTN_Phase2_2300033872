@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "Backend Lab 13 - Generated REST API Test Cases",
+    "description": "Generated test cases for the Lab 01 in-memory Student REST API. Change baseUrl if port 8081 is occupied.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8090" },
+    { "key": "createdStudentId", "value": "3" }
+  ],
+  "item": [
+    {
+      "name": "List students - 200",
+      "request": { "method": "GET", "url": "{{baseUrl}}/students" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('returns 200 and a student array', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"] } }]
+    },
+    {
+      "name": "Get existing student - 200",
+      "request": { "method": "GET", "url": "{{baseUrl}}/students/1" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('returns the requested student', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().studentId).to.eql(1); });"] } }]
+    },
+    {
+      "name": "Get missing student - 404",
+      "request": { "method": "GET", "url": "{{baseUrl}}/students/999" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('unknown ID returns 404', () => pm.response.to.have.status(404));"] } }]
+    },
+    {
+      "name": "Create valid student - 201",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Lab 13 Check\",\n  \"department\": \"Computer Science\",\n  \"email\": \"lab13-check@example.com\",\n  \"marks\": 84\n}" },
+        "url": "{{baseUrl}}/students"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('valid student is created', () => { pm.response.to.have.status(201); pm.collectionVariables.set('createdStudentId', pm.response.json().studentId); });"] } }]
+    },
+    {
+      "name": "Create invalid student - 400",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"\",\n  \"department\": \"Computer Science\",\n  \"email\": \"invalid\",\n  \"marks\": 120\n}" },
+        "url": "{{baseUrl}}/students"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('invalid fields are rejected', () => pm.response.to.have.status(400));"] } }]
+    },
+    {
+      "name": "Update created student - 200",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Lab 13 Updated\",\n  \"department\": \"Information Technology\",\n  \"email\": \"lab13-check@example.com\",\n  \"marks\": 90\n}" },
+        "url": "{{baseUrl}}/students/{{createdStudentId}}"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('existing student is updated', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "Delete created student - 204",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/students/{{createdStudentId}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('existing student is deleted', () => pm.response.to.have.status(204));"] } }]
+    }
+  ]
+}

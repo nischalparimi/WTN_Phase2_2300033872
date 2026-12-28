@@ -1,0 +1,8 @@
+﻿:host { display:block; min-height:100vh; background:#f4f8f6; color:#183b33; font-family:Inter,system-ui,sans-serif; }
+.page-shell { width:min(100% - 2rem, 58rem); margin:auto; padding:2.5rem 0; }
+.site-header,.site-footer { display:flex; align-items:center; justify-content:space-between; padding:1rem max(calc((100% - 58rem)/2),1rem); background:#163b33; color:white; }
+.site-footer { justify-content:center; }
+.brand { font-weight:800; color:#8cf0c9; text-decoration:none; }
+.welcome-card { background:white; padding:1.5rem; border:1px solid #d5e4df; border-radius:1rem; }
+.eyebrow { color:#147b65; text-transform:uppercase; letter-spacing:.1em; font-size:.75rem; font-weight:700; }
+h1 { font-size:clamp(2rem,5vw,3rem); margin:.4rem 0; }

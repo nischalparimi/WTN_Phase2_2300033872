@@ -1,0 +1,22 @@
+{
+  "info": {
+    "name": "Backend Lab 12 - Kafka Student Events",
+    "description": "Publish a student registration and inspect events processed by the Marks Service consumer.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Publish student registration",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"studentId\": 4201,\n  \"studentName\": \"Mina Das\",\n  \"email\": \"mina@example.com\",\n  \"department\": \"Computer Science\"\n}" },
+        "url": "http://localhost:8086/students"
+      }
+    },
+    {
+      "name": "Inspect events received by Marks Service",
+      "request": { "method": "GET", "url": "http://localhost:8087/student-events" }
+    }
+  ]
+}

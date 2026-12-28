@@ -1,0 +1,605 @@
+import { injectQuery as __vite__injectQuery } from "/@vite/client";import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/main.js");// src/main.ts
+import { bootstrapApplication } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_platform-browser.js?v=e9336bd1";
+
+// src/app/app.config.ts
+import { provideHttpClient } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_common_http.js?v=e9336bd1";
+import { provideRouter } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_router.js?v=e9336bd1";
+
+// src/app/pages/add-student/add-student.page.ts
+import { ChangeDetectorRef, Component, inject as inject2 } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+import { FormsModule } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_forms.js?v=e9336bd1";
+import { Router, RouterLink } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_router.js?v=e9336bd1";
+
+// src/app/services/student-api.service.ts
+import { HttpClient } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_common_http.js?v=e9336bd1";
+import { Injectable, inject } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+import * as i0 from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+var StudentApiService = class _StudentApiService {
+  http = inject(HttpClient);
+  endpoint = "/api/students";
+  getStudents() {
+    return this.http.get(this.endpoint);
+  }
+  getStudentById(id) {
+    return this.http.get(`${this.endpoint}/${id}`);
+  }
+  addStudent(student) {
+    return this.http.post(this.endpoint, student);
+  }
+  static \u0275fac = function StudentApiService_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _StudentApiService)();
+  };
+  static \u0275prov = /* @__PURE__ */ i0.\u0275\u0275defineInjectable({ token: _StudentApiService, factory: _StudentApiService.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i0.\u0275setClassMetadata(StudentApiService, [{
+    type: Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+
+// src/app/pages/add-student/add-student.page.ts
+import * as i02 from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+import * as i1 from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_forms.js?v=e9336bd1";
+function AddStudentPage_Conditional_21_Template(rf, ctx) {
+  if (rf & 1) {
+    i02.\u0275\u0275elementStart(0, "p", 9);
+    i02.\u0275\u0275text(1);
+    i02.\u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r1 = i02.\u0275\u0275nextContext();
+    i02.\u0275\u0275advance();
+    i02.\u0275\u0275textInterpolate(ctx_r1.error);
+  }
+}
+var AddStudentPage = class _AddStudentPage {
+  api = inject2(StudentApiService);
+  router = inject2(Router);
+  cdr = inject2(ChangeDetectorRef);
+  form = { studentName: "", department: "", email: "", marks: 0 };
+  saving = false;
+  error = "";
+  save() {
+    this.saving = true;
+    this.error = "";
+    this.api.addStudent(this.form).subscribe({
+      next: (student) => void this.router.navigate(["/students", student.studentId]),
+      error: (error) => {
+        this.error = `Registration failed (${error.status || "network error"}).`;
+        this.saving = false;
+        this.cdr.markForCheck();
+      }
+    });
+  }
+  static \u0275fac = function AddStudentPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _AddStudentPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ i02.\u0275\u0275defineComponent({ type: _AddStudentPage, selectors: [["app-add-student-page"]], decls: 24, vars: 7, consts: [["studentForm", "ngForm"], [1, "panel", "form-panel"], ["routerLink", "/students"], [1, "eyebrow"], [3, "ngSubmit"], ["name", "studentName", "required", "", 3, "ngModelChange", "ngModel"], ["name", "department", "required", "", 3, "ngModelChange", "ngModel"], ["name", "email", "required", "", "email", "", 3, "ngModelChange", "ngModel"], ["name", "marks", "required", "", "type", "number", "min", "0", "max", "100", 3, "ngModelChange", "ngModel"], ["role", "alert", 1, "error"], ["type", "submit", 3, "disabled"]], template: function AddStudentPage_Template(rf, ctx) {
+    if (rf & 1) {
+      const _r1 = i02.\u0275\u0275getCurrentView();
+      i02.\u0275\u0275elementStart(0, "section", 1)(1, "a", 2);
+      i02.\u0275\u0275text(2, "\u2190 All students");
+      i02.\u0275\u0275elementEnd();
+      i02.\u0275\u0275elementStart(3, "p", 3);
+      i02.\u0275\u0275text(4, "POST /students");
+      i02.\u0275\u0275elementEnd();
+      i02.\u0275\u0275elementStart(5, "h1");
+      i02.\u0275\u0275text(6, "Register a student");
+      i02.\u0275\u0275elementEnd();
+      i02.\u0275\u0275elementStart(7, "form", 4, 0);
+      i02.\u0275\u0275listener("ngSubmit", function AddStudentPage_Template_form_ngSubmit_7_listener() {
+        return ctx.save();
+      });
+      i02.\u0275\u0275elementStart(9, "label");
+      i02.\u0275\u0275text(10, "Name");
+      i02.\u0275\u0275elementStart(11, "input", 5);
+      i02.\u0275\u0275twoWayListener("ngModelChange", function AddStudentPage_Template_input_ngModelChange_11_listener($event) {
+        i02.\u0275\u0275restoreView(_r1);
+        i02.\u0275\u0275twoWayBindingSet(ctx.form.studentName, $event) || (ctx.form.studentName = $event);
+        return i02.\u0275\u0275resetView($event);
+      });
+      i02.\u0275\u0275elementEnd()();
+      i02.\u0275\u0275elementStart(12, "label");
+      i02.\u0275\u0275text(13, "Department");
+      i02.\u0275\u0275elementStart(14, "input", 6);
+      i02.\u0275\u0275twoWayListener("ngModelChange", function AddStudentPage_Template_input_ngModelChange_14_listener($event) {
+        i02.\u0275\u0275restoreView(_r1);
+        i02.\u0275\u0275twoWayBindingSet(ctx.form.department, $event) || (ctx.form.department = $event);
+        return i02.\u0275\u0275resetView($event);
+      });
+      i02.\u0275\u0275elementEnd()();
+      i02.\u0275\u0275elementStart(15, "label");
+      i02.\u0275\u0275text(16, "Email");
+      i02.\u0275\u0275elementStart(17, "input", 7);
+      i02.\u0275\u0275twoWayListener("ngModelChange", function AddStudentPage_Template_input_ngModelChange_17_listener($event) {
+        i02.\u0275\u0275restoreView(_r1);
+        i02.\u0275\u0275twoWayBindingSet(ctx.form.email, $event) || (ctx.form.email = $event);
+        return i02.\u0275\u0275resetView($event);
+      });
+      i02.\u0275\u0275elementEnd()();
+      i02.\u0275\u0275elementStart(18, "label");
+      i02.\u0275\u0275text(19, "Marks");
+      i02.\u0275\u0275elementStart(20, "input", 8);
+      i02.\u0275\u0275twoWayListener("ngModelChange", function AddStudentPage_Template_input_ngModelChange_20_listener($event) {
+        i02.\u0275\u0275restoreView(_r1);
+        i02.\u0275\u0275twoWayBindingSet(ctx.form.marks, $event) || (ctx.form.marks = $event);
+        return i02.\u0275\u0275resetView($event);
+      });
+      i02.\u0275\u0275elementEnd()();
+      i02.\u0275\u0275conditionalCreate(21, AddStudentPage_Conditional_21_Template, 2, 1, "p", 9);
+      i02.\u0275\u0275elementStart(22, "button", 10);
+      i02.\u0275\u0275text(23);
+      i02.\u0275\u0275elementEnd()()();
+    }
+    if (rf & 2) {
+      const studentForm_r3 = i02.\u0275\u0275reference(8);
+      i02.\u0275\u0275advance(11);
+      i02.\u0275\u0275twoWayProperty("ngModel", ctx.form.studentName);
+      i02.\u0275\u0275advance(3);
+      i02.\u0275\u0275twoWayProperty("ngModel", ctx.form.department);
+      i02.\u0275\u0275advance(3);
+      i02.\u0275\u0275twoWayProperty("ngModel", ctx.form.email);
+      i02.\u0275\u0275advance(3);
+      i02.\u0275\u0275twoWayProperty("ngModel", ctx.form.marks);
+      i02.\u0275\u0275advance();
+      i02.\u0275\u0275conditional(ctx.error ? 21 : -1);
+      i02.\u0275\u0275advance();
+      i02.\u0275\u0275property("disabled", studentForm_r3.invalid || ctx.saving);
+      i02.\u0275\u0275advance();
+      i02.\u0275\u0275textInterpolate(ctx.saving ? "Saving\u2026" : "Register");
+    }
+  }, dependencies: [FormsModule, i1.\u0275NgNoValidate, i1.NgSelectOption, i1.\u0275NgSelectMultipleOption, i1.DefaultValueAccessor, i1.NumberValueAccessor, i1.RangeValueAccessor, i1.CheckboxControlValueAccessor, i1.SelectControlValueAccessor, i1.SelectMultipleControlValueAccessor, i1.RadioControlValueAccessor, i1.NgControlStatus, i1.NgControlStatusGroup, i1.RequiredValidator, i1.MinLengthValidator, i1.MaxLengthValidator, i1.PatternValidator, i1.CheckboxRequiredValidator, i1.EmailValidator, i1.MinValidator, i1.MaxValidator, i1.NgModel, i1.NgModelGroup, i1.NgForm, RouterLink], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i02.\u0275setClassMetadata(AddStudentPage, [{
+    type: Component,
+    args: [{ selector: "app-add-student-page", imports: [FormsModule, RouterLink], template: `<section class="panel form-panel"><a routerLink="/students">\u2190 All students</a><p class="eyebrow">POST /students</p><h1>Register a student</h1><form #studentForm="ngForm" (ngSubmit)="save()"><label>Name<input name="studentName" required [(ngModel)]="form.studentName" /></label><label>Department<input name="department" required [(ngModel)]="form.department" /></label><label>Email<input name="email" required email [(ngModel)]="form.email" /></label><label>Marks<input name="marks" required type="number" min="0" max="100" [(ngModel)]="form.marks" /></label>@if (error) { <p class="error" role="alert">{{ error }}</p> }<button type="submit" [disabled]="studentForm.invalid || saving">{{ saving ? 'Saving\u2026' : 'Register' }}</button></form></section>` }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i02.\u0275setClassDebugInfo(AddStudentPage, { className: "AddStudentPage", filePath: "src/app/pages/add-student/add-student.page.ts", lineNumber: 8 });
+})();
+(() => {
+  const id = "src%2Fapp%2Fpages%2Fadd-student%2Fadd-student.page.ts%40AddStudentPage";
+  function AddStudentPage_HmrLoad(t) {
+    import(
+      /* @vite-ignore */
+      __vite__injectQuery(i02.\u0275\u0275getReplaceMetadataURL(id, t, import.meta.url), 'import')
+    ).then((m) => m.default && i02.\u0275\u0275replaceMetadata(AddStudentPage, m.default, [i02, i1], [FormsModule, RouterLink, Component], import.meta, id));
+  }
+  (typeof ngDevMode === "undefined" || ngDevMode) && AddStudentPage_HmrLoad(Date.now());
+  (typeof ngDevMode === "undefined" || ngDevMode) && (import.meta.hot && import.meta.hot.on("angular:component-update", (d) => d.id === id && AddStudentPage_HmrLoad(d.timestamp)));
+})();
+
+// src/app/pages/home/home.page.ts
+import { Component as Component2 } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+import * as i03 from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+var HomePage = class _HomePage {
+  static \u0275fac = function HomePage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _HomePage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ i03.\u0275\u0275defineComponent({ type: _HomePage, selectors: [["app-home-page"]], decls: 9, vars: 0, consts: [[1, "welcome-card"], [1, "eyebrow"], ["href", "/students", 1, "button-link"]], template: function HomePage_Template(rf, ctx) {
+    if (rf & 1) {
+      i03.\u0275\u0275domElementStart(0, "section", 0)(1, "p", 1);
+      i03.\u0275\u0275text(2, "Angular Day 30");
+      i03.\u0275\u0275domElementEnd();
+      i03.\u0275\u0275domElementStart(3, "h1");
+      i03.\u0275\u0275text(4, "Student API Portal");
+      i03.\u0275\u0275domElementEnd();
+      i03.\u0275\u0275domElementStart(5, "p");
+      i03.\u0275\u0275text(6, "Navigate to students to load records from the Spring Data JPA service backed by MySQL.");
+      i03.\u0275\u0275domElementEnd();
+      i03.\u0275\u0275domElementStart(7, "a", 2);
+      i03.\u0275\u0275text(8, "View students");
+      i03.\u0275\u0275domElementEnd()();
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i03.\u0275setClassMetadata(HomePage, [{
+    type: Component2,
+    args: [{ selector: "app-home-page", template: `<section class="welcome-card"><p class="eyebrow">Angular Day 30</p><h1>Student API Portal</h1><p>Navigate to students to load records from the Spring Data JPA service backed by MySQL.</p><a class="button-link" href="/students">View students</a></section>` }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i03.\u0275setClassDebugInfo(HomePage, { className: "HomePage", filePath: "src/app/pages/home/home.page.ts", lineNumber: 3 });
+})();
+(() => {
+  const id = "src%2Fapp%2Fpages%2Fhome%2Fhome.page.ts%40HomePage";
+  function HomePage_HmrLoad(t) {
+    import(
+      /* @vite-ignore */
+      __vite__injectQuery(i03.\u0275\u0275getReplaceMetadataURL(id, t, import.meta.url), 'import')
+    ).then((m) => m.default && i03.\u0275\u0275replaceMetadata(HomePage, m.default, [i03], [Component2], import.meta, id));
+  }
+  (typeof ngDevMode === "undefined" || ngDevMode) && HomePage_HmrLoad(Date.now());
+  (typeof ngDevMode === "undefined" || ngDevMode) && (import.meta.hot && import.meta.hot.on("angular:component-update", (d) => d.id === id && HomePage_HmrLoad(d.timestamp)));
+})();
+
+// src/app/pages/student-detail/student-detail.page.ts
+import { CommonModule } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_common.js?v=e9336bd1";
+import { ChangeDetectorRef as ChangeDetectorRef2, Component as Component3, inject as inject3 } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+import { ActivatedRoute, RouterLink as RouterLink2 } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_router.js?v=e9336bd1";
+import * as i04 from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+import * as i12 from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_common.js?v=e9336bd1";
+function StudentDetailPage_Conditional_3_Template(rf, ctx) {
+  if (rf & 1) {
+    i04.\u0275\u0275elementStart(0, "p", 2);
+    i04.\u0275\u0275text(1, "Loading student\u2026");
+    i04.\u0275\u0275elementEnd();
+  }
+}
+function StudentDetailPage_Conditional_4_Template(rf, ctx) {
+  if (rf & 1) {
+    i04.\u0275\u0275elementStart(0, "p", 3);
+    i04.\u0275\u0275text(1);
+    i04.\u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = i04.\u0275\u0275nextContext();
+    i04.\u0275\u0275advance();
+    i04.\u0275\u0275textInterpolate(ctx_r0.error);
+  }
+}
+function StudentDetailPage_Conditional_5_Template(rf, ctx) {
+  if (rf & 1) {
+    i04.\u0275\u0275elementStart(0, "p", 4);
+    i04.\u0275\u0275text(1);
+    i04.\u0275\u0275elementEnd();
+    i04.\u0275\u0275elementStart(2, "h1");
+    i04.\u0275\u0275text(3);
+    i04.\u0275\u0275elementEnd();
+    i04.\u0275\u0275elementStart(4, "dl")(5, "dt");
+    i04.\u0275\u0275text(6, "Department");
+    i04.\u0275\u0275elementEnd();
+    i04.\u0275\u0275elementStart(7, "dd");
+    i04.\u0275\u0275text(8);
+    i04.\u0275\u0275elementEnd();
+    i04.\u0275\u0275elementStart(9, "dt");
+    i04.\u0275\u0275text(10, "Email");
+    i04.\u0275\u0275elementEnd();
+    i04.\u0275\u0275elementStart(11, "dd");
+    i04.\u0275\u0275text(12);
+    i04.\u0275\u0275elementEnd();
+    i04.\u0275\u0275elementStart(13, "dt");
+    i04.\u0275\u0275text(14, "Marks");
+    i04.\u0275\u0275elementEnd();
+    i04.\u0275\u0275elementStart(15, "dd");
+    i04.\u0275\u0275text(16);
+    i04.\u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const ctx_r0 = i04.\u0275\u0275nextContext();
+    i04.\u0275\u0275advance();
+    i04.\u0275\u0275textInterpolate1("Student #", ctx_r0.student.studentId);
+    i04.\u0275\u0275advance(2);
+    i04.\u0275\u0275textInterpolate(ctx_r0.student.studentName);
+    i04.\u0275\u0275advance(5);
+    i04.\u0275\u0275textInterpolate(ctx_r0.student.department);
+    i04.\u0275\u0275advance(4);
+    i04.\u0275\u0275textInterpolate(ctx_r0.student.email);
+    i04.\u0275\u0275advance(4);
+    i04.\u0275\u0275textInterpolate(ctx_r0.student.marks);
+  }
+}
+var StudentDetailPage = class _StudentDetailPage {
+  route = inject3(ActivatedRoute);
+  api = inject3(StudentApiService);
+  cdr = inject3(ChangeDetectorRef2);
+  student;
+  loading = true;
+  error = "";
+  ngOnInit() {
+    const id = Number(this.route.snapshot.paramMap.get("id"));
+    if (!Number.isInteger(id) || id < 1) {
+      this.error = "The student ID is invalid.";
+      this.loading = false;
+      return;
+    }
+    this.api.getStudentById(id).subscribe({
+      next: (student) => {
+        this.student = student;
+        this.loading = false;
+        this.cdr.markForCheck();
+      },
+      error: (error) => {
+        this.error = error.status === 404 ? "Student not found." : "Could not reach the student API.";
+        this.loading = false;
+        this.cdr.markForCheck();
+      }
+    });
+  }
+  static \u0275fac = function StudentDetailPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _StudentDetailPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ i04.\u0275\u0275defineComponent({ type: _StudentDetailPage, selectors: [["app-student-detail-page"]], decls: 6, vars: 1, consts: [[1, "panel"], ["routerLink", "/students"], [1, "notice"], ["role", "alert", 1, "error"], [1, "eyebrow"]], template: function StudentDetailPage_Template(rf, ctx) {
+    if (rf & 1) {
+      i04.\u0275\u0275elementStart(0, "section", 0)(1, "a", 1);
+      i04.\u0275\u0275text(2, "\u2190 All students");
+      i04.\u0275\u0275elementEnd();
+      i04.\u0275\u0275conditionalCreate(3, StudentDetailPage_Conditional_3_Template, 2, 0, "p", 2)(4, StudentDetailPage_Conditional_4_Template, 2, 1, "p", 3)(5, StudentDetailPage_Conditional_5_Template, 17, 5);
+      i04.\u0275\u0275elementEnd();
+    }
+    if (rf & 2) {
+      i04.\u0275\u0275advance(3);
+      i04.\u0275\u0275conditional(ctx.loading ? 3 : ctx.error ? 4 : ctx.student ? 5 : -1);
+    }
+  }, dependencies: [CommonModule, i12.NgClass, i12.NgComponentOutlet, i12.NgForOf, i12.NgIf, i12.NgTemplateOutlet, i12.NgStyle, i12.NgSwitch, i12.NgSwitchCase, i12.NgSwitchDefault, i12.NgPlural, i12.NgPluralCase, RouterLink2, i12.AsyncPipe, i12.UpperCasePipe, i12.LowerCasePipe, i12.JsonPipe, i12.SlicePipe, i12.DecimalPipe, i12.PercentPipe, i12.TitleCasePipe, i12.CurrencyPipe, i12.DatePipe, i12.I18nPluralPipe, i12.I18nSelectPipe, i12.KeyValuePipe], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i04.\u0275setClassMetadata(StudentDetailPage, [{
+    type: Component3,
+    args: [{ selector: "app-student-detail-page", imports: [CommonModule, RouterLink2], template: `<section class="panel"><a routerLink="/students">\u2190 All students</a>@if (loading) { <p class="notice">Loading student\u2026</p> } @else if (error) { <p class="error" role="alert">{{ error }}</p> } @else if (student) { <p class="eyebrow">Student #{{ student.studentId }}</p><h1>{{ student.studentName }}</h1><dl><dt>Department</dt><dd>{{ student.department }}</dd><dt>Email</dt><dd>{{ student.email }}</dd><dt>Marks</dt><dd>{{ student.marks }}</dd></dl> }</section>` }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i04.\u0275setClassDebugInfo(StudentDetailPage, { className: "StudentDetailPage", filePath: "src/app/pages/student-detail/student-detail.page.ts", lineNumber: 8 });
+})();
+(() => {
+  const id = "src%2Fapp%2Fpages%2Fstudent-detail%2Fstudent-detail.page.ts%40StudentDetailPage";
+  function StudentDetailPage_HmrLoad(t) {
+    import(
+      /* @vite-ignore */
+      __vite__injectQuery(i04.\u0275\u0275getReplaceMetadataURL(id, t, import.meta.url), 'import')
+    ).then((m) => m.default && i04.\u0275\u0275replaceMetadata(StudentDetailPage, m.default, [i04, i12], [CommonModule, RouterLink2, Component3], import.meta, id));
+  }
+  (typeof ngDevMode === "undefined" || ngDevMode) && StudentDetailPage_HmrLoad(Date.now());
+  (typeof ngDevMode === "undefined" || ngDevMode) && (import.meta.hot && import.meta.hot.on("angular:component-update", (d) => d.id === id && StudentDetailPage_HmrLoad(d.timestamp)));
+})();
+
+// src/app/pages/students/students.page.ts
+import { CommonModule as CommonModule2 } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_common.js?v=e9336bd1";
+import { ChangeDetectorRef as ChangeDetectorRef3, Component as Component4, inject as inject4 } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+import { RouterLink as RouterLink3 } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_router.js?v=e9336bd1";
+import * as i05 from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+import * as i13 from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_common.js?v=e9336bd1";
+var _c0 = (a0) => ["/students", a0];
+var _forTrack0 = ($index, $item) => $item.studentId;
+function StudentsPage_Conditional_9_Template(rf, ctx) {
+  if (rf & 1) {
+    i05.\u0275\u0275elementStart(0, "p", 4);
+    i05.\u0275\u0275text(1, "Loading student records\u2026");
+    i05.\u0275\u0275elementEnd();
+  }
+}
+function StudentsPage_Conditional_10_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r1 = i05.\u0275\u0275getCurrentView();
+    i05.\u0275\u0275elementStart(0, "p", 5);
+    i05.\u0275\u0275text(1);
+    i05.\u0275\u0275elementEnd();
+    i05.\u0275\u0275elementStart(2, "button", 6);
+    i05.\u0275\u0275listener("click", function StudentsPage_Conditional_10_Template_button_click_2_listener() {
+      i05.\u0275\u0275restoreView(_r1);
+      const ctx_r1 = i05.\u0275\u0275nextContext();
+      return i05.\u0275\u0275resetView(ctx_r1.load());
+    });
+    i05.\u0275\u0275text(3, "Retry");
+    i05.\u0275\u0275elementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r1 = i05.\u0275\u0275nextContext();
+    i05.\u0275\u0275advance();
+    i05.\u0275\u0275textInterpolate(ctx_r1.error);
+  }
+}
+function StudentsPage_Conditional_11_For_18_Template(rf, ctx) {
+  if (rf & 1) {
+    i05.\u0275\u0275elementStart(0, "tr")(1, "td");
+    i05.\u0275\u0275text(2);
+    i05.\u0275\u0275elementEnd();
+    i05.\u0275\u0275elementStart(3, "td")(4, "a", 8);
+    i05.\u0275\u0275text(5);
+    i05.\u0275\u0275elementEnd()();
+    i05.\u0275\u0275elementStart(6, "td");
+    i05.\u0275\u0275text(7);
+    i05.\u0275\u0275elementEnd();
+    i05.\u0275\u0275elementStart(8, "td");
+    i05.\u0275\u0275text(9);
+    i05.\u0275\u0275elementEnd();
+    i05.\u0275\u0275elementStart(10, "td");
+    i05.\u0275\u0275text(11);
+    i05.\u0275\u0275elementEnd()();
+  }
+  if (rf & 2) {
+    const student_r3 = ctx.$implicit;
+    i05.\u0275\u0275advance(2);
+    i05.\u0275\u0275textInterpolate(student_r3.studentId);
+    i05.\u0275\u0275advance(2);
+    i05.\u0275\u0275property("routerLink", i05.\u0275\u0275pureFunction1(6, _c0, student_r3.studentId));
+    i05.\u0275\u0275advance();
+    i05.\u0275\u0275textInterpolate(student_r3.studentName);
+    i05.\u0275\u0275advance(2);
+    i05.\u0275\u0275textInterpolate(student_r3.department);
+    i05.\u0275\u0275advance(2);
+    i05.\u0275\u0275textInterpolate(student_r3.email);
+    i05.\u0275\u0275advance(2);
+    i05.\u0275\u0275textInterpolate(student_r3.marks);
+  }
+}
+function StudentsPage_Conditional_11_ForEmpty_19_Template(rf, ctx) {
+  if (rf & 1) {
+    i05.\u0275\u0275elementStart(0, "tr")(1, "td", 9);
+    i05.\u0275\u0275text(2, "No records returned.");
+    i05.\u0275\u0275elementEnd()();
+  }
+}
+function StudentsPage_Conditional_11_Template(rf, ctx) {
+  if (rf & 1) {
+    i05.\u0275\u0275elementStart(0, "p", 4);
+    i05.\u0275\u0275text(1);
+    i05.\u0275\u0275elementEnd();
+    i05.\u0275\u0275elementStart(2, "div", 7)(3, "table")(4, "thead")(5, "tr")(6, "th");
+    i05.\u0275\u0275text(7, "ID");
+    i05.\u0275\u0275elementEnd();
+    i05.\u0275\u0275elementStart(8, "th");
+    i05.\u0275\u0275text(9, "Name");
+    i05.\u0275\u0275elementEnd();
+    i05.\u0275\u0275elementStart(10, "th");
+    i05.\u0275\u0275text(11, "Department");
+    i05.\u0275\u0275elementEnd();
+    i05.\u0275\u0275elementStart(12, "th");
+    i05.\u0275\u0275text(13, "Email");
+    i05.\u0275\u0275elementEnd();
+    i05.\u0275\u0275elementStart(14, "th");
+    i05.\u0275\u0275text(15, "Marks");
+    i05.\u0275\u0275elementEnd()()();
+    i05.\u0275\u0275elementStart(16, "tbody");
+    i05.\u0275\u0275repeaterCreate(17, StudentsPage_Conditional_11_For_18_Template, 12, 8, "tr", null, _forTrack0, false, StudentsPage_Conditional_11_ForEmpty_19_Template, 3, 0, "tr");
+    i05.\u0275\u0275elementEnd()()();
+  }
+  if (rf & 2) {
+    const ctx_r1 = i05.\u0275\u0275nextContext();
+    i05.\u0275\u0275advance();
+    i05.\u0275\u0275textInterpolate1("", ctx_r1.students.length, " record(s) received from the API.");
+    i05.\u0275\u0275advance(16);
+    i05.\u0275\u0275repeater(ctx_r1.students);
+  }
+}
+var StudentsPage = class _StudentsPage {
+  api = inject4(StudentApiService);
+  cdr = inject4(ChangeDetectorRef3);
+  students = [];
+  loading = true;
+  error = "";
+  ngOnInit() {
+    this.load();
+  }
+  load() {
+    this.loading = true;
+    this.error = "";
+    this.api.getStudents().subscribe({
+      next: (students) => {
+        this.students = students;
+        this.loading = false;
+        this.cdr.markForCheck();
+      },
+      error: (error) => {
+        this.error = `Could not load students (${error.status || "network error"}). Check the Spring API and try again.`;
+        this.loading = false;
+        this.cdr.markForCheck();
+      }
+    });
+  }
+  static \u0275fac = function StudentsPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _StudentsPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ i05.\u0275\u0275defineComponent({ type: _StudentsPage, selectors: [["app-students-page"]], decls: 12, vars: 3, consts: [[1, "panel"], [1, "heading"], [1, "eyebrow"], ["routerLink", "/add-student", 1, "button-link"], [1, "notice"], ["role", "alert", 1, "error"], ["type", "button", 3, "click"], [1, "table-wrap"], [3, "routerLink"], ["colspan", "5"]], template: function StudentsPage_Template(rf, ctx) {
+    if (rf & 1) {
+      i05.\u0275\u0275elementStart(0, "section", 0)(1, "div", 1)(2, "div")(3, "p", 2);
+      i05.\u0275\u0275text(4, "HTTP Client \xB7 Spring Boot \xB7 MySQL");
+      i05.\u0275\u0275elementEnd();
+      i05.\u0275\u0275elementStart(5, "h1");
+      i05.\u0275\u0275text(6, "Students");
+      i05.\u0275\u0275elementEnd()();
+      i05.\u0275\u0275elementStart(7, "a", 3);
+      i05.\u0275\u0275text(8, "Add student");
+      i05.\u0275\u0275elementEnd()();
+      i05.\u0275\u0275conditionalCreate(9, StudentsPage_Conditional_9_Template, 2, 0, "p", 4);
+      i05.\u0275\u0275conditionalCreate(10, StudentsPage_Conditional_10_Template, 4, 1);
+      i05.\u0275\u0275conditionalCreate(11, StudentsPage_Conditional_11_Template, 20, 2);
+      i05.\u0275\u0275elementEnd();
+    }
+    if (rf & 2) {
+      i05.\u0275\u0275advance(9);
+      i05.\u0275\u0275conditional(ctx.loading ? 9 : -1);
+      i05.\u0275\u0275advance();
+      i05.\u0275\u0275conditional(ctx.error ? 10 : -1);
+      i05.\u0275\u0275advance();
+      i05.\u0275\u0275conditional(!ctx.loading && !ctx.error ? 11 : -1);
+    }
+  }, dependencies: [CommonModule2, i13.NgClass, i13.NgComponentOutlet, i13.NgForOf, i13.NgIf, i13.NgTemplateOutlet, i13.NgStyle, i13.NgSwitch, i13.NgSwitchCase, i13.NgSwitchDefault, i13.NgPlural, i13.NgPluralCase, RouterLink3, i13.AsyncPipe, i13.UpperCasePipe, i13.LowerCasePipe, i13.JsonPipe, i13.SlicePipe, i13.DecimalPipe, i13.PercentPipe, i13.TitleCasePipe, i13.CurrencyPipe, i13.DatePipe, i13.I18nPluralPipe, i13.I18nSelectPipe, i13.KeyValuePipe], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i05.\u0275setClassMetadata(StudentsPage, [{
+    type: Component4,
+    args: [{ selector: "app-students-page", imports: [CommonModule2, RouterLink3], template: `<section class="panel"><div class="heading"><div><p class="eyebrow">HTTP Client \xB7 Spring Boot \xB7 MySQL</p><h1>Students</h1></div><a class="button-link" routerLink="/add-student">Add student</a></div>
+@if (loading) { <p class="notice">Loading student records\u2026</p> }
+@if (error) { <p class="error" role="alert">{{ error }}</p><button type="button" (click)="load()">Retry</button> }
+@if (!loading && !error) { <p class="notice">{{ students.length }} record(s) received from the API.</p><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Email</th><th>Marks</th></tr></thead><tbody>@for (student of students; track student.studentId) { <tr><td>{{ student.studentId }}</td><td><a [routerLink]="['/students', student.studentId]">{{ student.studentName }}</a></td><td>{{ student.department }}</td><td>{{ student.email }}</td><td>{{ student.marks }}</td></tr> } @empty { <tr><td colspan="5">No records returned.</td></tr> }</tbody></table></div> }
+</section>` }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i05.\u0275setClassDebugInfo(StudentsPage, { className: "StudentsPage", filePath: "src/app/pages/students/students.page.ts", lineNumber: 12 });
+})();
+(() => {
+  const id = "src%2Fapp%2Fpages%2Fstudents%2Fstudents.page.ts%40StudentsPage";
+  function StudentsPage_HmrLoad(t) {
+    import(
+      /* @vite-ignore */
+      __vite__injectQuery(i05.\u0275\u0275getReplaceMetadataURL(id, t, import.meta.url), 'import')
+    ).then((m) => m.default && i05.\u0275\u0275replaceMetadata(StudentsPage, m.default, [i05, i13], [CommonModule2, RouterLink3, Component4], import.meta, id));
+  }
+  (typeof ngDevMode === "undefined" || ngDevMode) && StudentsPage_HmrLoad(Date.now());
+  (typeof ngDevMode === "undefined" || ngDevMode) && (import.meta.hot && import.meta.hot.on("angular:component-update", (d) => d.id === id && StudentsPage_HmrLoad(d.timestamp)));
+})();
+
+// src/app/app.routes.ts
+var routes = [
+  { path: "home", component: HomePage },
+  { path: "students", component: StudentsPage },
+  { path: "students/:id", component: StudentDetailPage },
+  { path: "add-student", component: AddStudentPage },
+  { path: "", pathMatch: "full", redirectTo: "home" },
+  { path: "**", redirectTo: "home" }
+];
+
+// src/app/app.config.ts
+var appConfig = { providers: [provideRouter(routes), provideHttpClient()] };
+
+// src/app/app.ts
+import { Component as Component5 } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+import { RouterLink as RouterLink4, RouterOutlet } from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_router.js?v=e9336bd1";
+import * as i06 from "/@fs/C:/Users/nisch/OneDrive/Desktop/Wipro/WTN-FullStack-Lab-Exercises/Lab_Practice_Exercises/Day-30-Angular-Routing-API/.angular/cache/21.2.34/angular-cli-lab/vite/deps/@angular_core.js?v=e9336bd1";
+var App = class _App {
+  static \u0275fac = function App_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _App)();
+  };
+  static \u0275cmp = /* @__PURE__ */ i06.\u0275\u0275defineComponent({ type: _App, selectors: [["app-root"]], decls: 12, vars: 0, consts: [[1, "site-header"], ["routerLink", "/home", 1, "brand"], ["routerLink", "/home", "routerLinkActive", "active"], ["routerLink", "/students", "routerLinkActive", "active"], [1, "page-shell"], [1, "site-footer"]], template: function App_Template(rf, ctx) {
+    if (rf & 1) {
+      i06.\u0275\u0275elementStart(0, "header", 0)(1, "a", 1);
+      i06.\u0275\u0275text(2, "WTN Student Portal");
+      i06.\u0275\u0275elementEnd();
+      i06.\u0275\u0275elementStart(3, "nav")(4, "a", 2);
+      i06.\u0275\u0275text(5, "Home");
+      i06.\u0275\u0275elementEnd();
+      i06.\u0275\u0275elementStart(6, "a", 3);
+      i06.\u0275\u0275text(7, "Students");
+      i06.\u0275\u0275elementEnd()()();
+      i06.\u0275\u0275elementStart(8, "main", 4);
+      i06.\u0275\u0275element(9, "router-outlet");
+      i06.\u0275\u0275elementEnd();
+      i06.\u0275\u0275elementStart(10, "footer", 5);
+      i06.\u0275\u0275text(11, "Wipro TalentNext | Angular REST integration");
+      i06.\u0275\u0275elementEnd();
+    }
+  }, dependencies: [RouterLink4, RouterOutlet], styles: ["\n[_nghost-%COMP%] {\n  display: block;\n  min-height: 100vh;\n  background: #f4f8f6;\n  color: #183b33;\n  font-family:\n    Inter,\n    system-ui,\n    sans-serif;\n}\n.site-header[_ngcontent-%COMP%], \n.site-footer[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 1rem max(calc((100% - 58rem)/2), 1rem);\n  background: #163b33;\n  color: white;\n}\n.site-header[_ngcontent-%COMP%]   nav[_ngcontent-%COMP%] {\n  display: flex;\n  gap: 1rem;\n}\n.site-header[_ngcontent-%COMP%]   a[_ngcontent-%COMP%] {\n  color: #d8eee5;\n  text-decoration: none;\n}\n.site-header[_ngcontent-%COMP%]   a.active[_ngcontent-%COMP%], \n.site-header[_ngcontent-%COMP%]   .brand[_ngcontent-%COMP%] {\n  color: #8cf0c9;\n}\n.site-header[_ngcontent-%COMP%]   .brand[_ngcontent-%COMP%] {\n  font-weight: 800;\n}\n.page-shell[_ngcontent-%COMP%] {\n  width: min(100% - 2rem, 58rem);\n  min-height: calc(100vh - 7rem);\n  margin: auto;\n  padding: 2.5rem 0;\n}\n.site-footer[_ngcontent-%COMP%] {\n  justify-content: center;\n}\n.panel[_ngcontent-%COMP%], \n.welcome-card[_ngcontent-%COMP%] {\n  padding: 1.5rem;\n  background: #fff;\n  border: 1px solid #d5e4df;\n  border-radius: 1rem;\n}\n.eyebrow[_ngcontent-%COMP%] {\n  color: #147b65;\n  font-size: .75rem;\n  text-transform: uppercase;\n  letter-spacing: .1em;\n  font-weight: 700;\n}\n.heading[_ngcontent-%COMP%] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}\n.button-link[_ngcontent-%COMP%], \nbutton[_ngcontent-%COMP%] {\n  display: inline-block;\n  border: 0;\n  border-radius: .45rem;\n  padding: .7rem 1rem;\n  background: #146b57;\n  color: #fff;\n  text-decoration: none;\n  font: inherit;\n  cursor: pointer;\n}\ntable[_ngcontent-%COMP%] {\n  width: 100%;\n  border-collapse: collapse;\n  margin-top: .8rem;\n}\nth[_ngcontent-%COMP%], \ntd[_ngcontent-%COMP%] {\n  text-align: left;\n  padding: .7rem;\n  border-bottom: 1px solid #e2ebe7;\n}\ntd[_ngcontent-%COMP%]   a[_ngcontent-%COMP%] {\n  color: #146b57;\n}\n.notice[_ngcontent-%COMP%] {\n  color: #536860;\n}\n.error[_ngcontent-%COMP%] {\n  padding: .8rem;\n  background: #fff1e9;\n  color: #97452b;\n  border-radius: .5rem;\n}\n.form-panel[_ngcontent-%COMP%] {\n  max-width: 42rem;\n  margin: auto;\n}\n.form-panel[_ngcontent-%COMP%]   form[_ngcontent-%COMP%] {\n  display: grid;\n  gap: .8rem;\n}\n.form-panel[_ngcontent-%COMP%]   label[_ngcontent-%COMP%] {\n  display: grid;\n  gap: .35rem;\n  font-weight: 650;\n}\n.form-panel[_ngcontent-%COMP%]   input[_ngcontent-%COMP%] {\n  padding: .7rem;\n  border: 1px solid #becfc8;\n  border-radius: .4rem;\n  font: inherit;\n}\ndl[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: 8rem 1fr;\n  gap: .6rem;\n}\ndt[_ngcontent-%COMP%] {\n  font-weight: 700;\n}\ndd[_ngcontent-%COMP%] {\n  margin: 0;\n}\n/*# sourceMappingURL=app.css.map */"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i06.\u0275setClassMetadata(App, [{
+    type: Component5,
+    args: [{ selector: "app-root", imports: [RouterLink4, RouterOutlet], template: '<header class="site-header"><a class="brand" routerLink="/home">WTN Student Portal</a><nav><a routerLink="/home" routerLinkActive="active">Home</a><a routerLink="/students" routerLinkActive="active">Students</a></nav></header><main class="page-shell"><router-outlet /></main><footer class="site-footer">Wipro TalentNext | Angular REST integration</footer>\r\n', styles: ["/* src/app/app.css */\n:host {\n  display: block;\n  min-height: 100vh;\n  background: #f4f8f6;\n  color: #183b33;\n  font-family:\n    Inter,\n    system-ui,\n    sans-serif;\n}\n.site-header,\n.site-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 1rem max(calc((100% - 58rem)/2), 1rem);\n  background: #163b33;\n  color: white;\n}\n.site-header nav {\n  display: flex;\n  gap: 1rem;\n}\n.site-header a {\n  color: #d8eee5;\n  text-decoration: none;\n}\n.site-header a.active,\n.site-header .brand {\n  color: #8cf0c9;\n}\n.site-header .brand {\n  font-weight: 800;\n}\n.page-shell {\n  width: min(100% - 2rem, 58rem);\n  min-height: calc(100vh - 7rem);\n  margin: auto;\n  padding: 2.5rem 0;\n}\n.site-footer {\n  justify-content: center;\n}\n.panel,\n.welcome-card {\n  padding: 1.5rem;\n  background: #fff;\n  border: 1px solid #d5e4df;\n  border-radius: 1rem;\n}\n.eyebrow {\n  color: #147b65;\n  font-size: .75rem;\n  text-transform: uppercase;\n  letter-spacing: .1em;\n  font-weight: 700;\n}\n.heading {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}\n.button-link,\nbutton {\n  display: inline-block;\n  border: 0;\n  border-radius: .45rem;\n  padding: .7rem 1rem;\n  background: #146b57;\n  color: #fff;\n  text-decoration: none;\n  font: inherit;\n  cursor: pointer;\n}\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  margin-top: .8rem;\n}\nth,\ntd {\n  text-align: left;\n  padding: .7rem;\n  border-bottom: 1px solid #e2ebe7;\n}\ntd a {\n  color: #146b57;\n}\n.notice {\n  color: #536860;\n}\n.error {\n  padding: .8rem;\n  background: #fff1e9;\n  color: #97452b;\n  border-radius: .5rem;\n}\n.form-panel {\n  max-width: 42rem;\n  margin: auto;\n}\n.form-panel form {\n  display: grid;\n  gap: .8rem;\n}\n.form-panel label {\n  display: grid;\n  gap: .35rem;\n  font-weight: 650;\n}\n.form-panel input {\n  padding: .7rem;\n  border: 1px solid #becfc8;\n  border-radius: .4rem;\n  font: inherit;\n}\ndl {\n  display: grid;\n  grid-template-columns: 8rem 1fr;\n  gap: .6rem;\n}\ndt {\n  font-weight: 700;\n}\ndd {\n  margin: 0;\n}\n/*# sourceMappingURL=app.css.map */\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i06.\u0275setClassDebugInfo(App, { className: "App", filePath: "src/app/app.ts", lineNumber: 4 });
+})();
+(() => {
+  const id = "src%2Fapp%2Fapp.ts%40App";
+  function App_HmrLoad(t) {
+    import(
+      /* @vite-ignore */
+      __vite__injectQuery(i06.\u0275\u0275getReplaceMetadataURL(id, t, import.meta.url), 'import')
+    ).then((m) => m.default && i06.\u0275\u0275replaceMetadata(App, m.default, [i06], [RouterLink4, RouterOutlet, Component5], import.meta, id));
+  }
+  (typeof ngDevMode === "undefined" || ngDevMode) && App_HmrLoad(Date.now());
+  (typeof ngDevMode === "undefined" || ngDevMode) && (import.meta.hot && import.meta.hot.on("angular:component-update", (d) => d.id === id && App_HmrLoad(d.timestamp)));
+})();
+
+// src/main.ts
+bootstrapApplication(App, appConfig).catch((err) => console.error(err));
+
+
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9tYWluLnRzIiwic3JjL2FwcC9hcHAuY29uZmlnLnRzIiwic3JjL2FwcC9wYWdlcy9hZGQtc3R1ZGVudC9hZGQtc3R1ZGVudC5wYWdlLnRzIiwic3JjL2FwcC9zZXJ2aWNlcy9zdHVkZW50LWFwaS5zZXJ2aWNlLnRzIiwic3JjL2FwcC9wYWdlcy9ob21lL2hvbWUucGFnZS50cyIsInNyYy9hcHAvcGFnZXMvc3R1ZGVudC1kZXRhaWwvc3R1ZGVudC1kZXRhaWwucGFnZS50cyIsInNyYy9hcHAvcGFnZXMvc3R1ZGVudHMvc3R1ZGVudHMucGFnZS50cyIsInNyYy9hcHAvYXBwLnJvdXRlcy50cyIsInNyYy9hcHAvYXBwLnRzIiwic3JjL2FwcC9hcHAuaHRtbCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyBib290c3RyYXBBcHBsaWNhdGlvbiB9IGZyb20gJ0Bhbmd1bGFyL3BsYXRmb3JtLWJyb3dzZXInO1xyXG5pbXBvcnQgeyBhcHBDb25maWcgfSBmcm9tICcuL2FwcC9hcHAuY29uZmlnJztcclxuaW1wb3J0IHsgQXBwIH0gZnJvbSAnLi9hcHAvYXBwJztcclxuXHJcbmJvb3RzdHJhcEFwcGxpY2F0aW9uKEFwcCwgYXBwQ29uZmlnKVxyXG4gIC5jYXRjaCgoZXJyKSA9PiBjb25zb2xlLmVycm9yKGVycikpO1xyXG4iLCJpbXBvcnQgeyBBcHBsaWNhdGlvbkNvbmZpZyB9IGZyb20gJ0Bhbmd1bGFyL2NvcmUnO1xuaW1wb3J0IHsgcHJvdmlkZUh0dHBDbGllbnQgfSBmcm9tICdAYW5ndWxhci9jb21tb24vaHR0cCc7XG5pbXBvcnQgeyBwcm92aWRlUm91dGVyIH0gZnJvbSAnQGFuZ3VsYXIvcm91dGVyJztcbmltcG9ydCB7IHJvdXRlcyB9IGZyb20gJy4vYXBwLnJvdXRlcyc7XG5leHBvcnQgY29uc3QgYXBwQ29uZmlnOiBBcHBsaWNhdGlvbkNvbmZpZyA9IHsgcHJvdmlkZXJzOiBbcHJvdmlkZVJvdXRlcihyb3V0ZXMpLCBwcm92aWRlSHR0cENsaWVudCgpXSB9O1xyXG4iLCJpbXBvcnQgeyBDaGFuZ2VEZXRlY3RvclJlZiwgQ29tcG9uZW50LCBpbmplY3QgfSBmcm9tICdAYW5ndWxhci9jb3JlJztcbmltcG9ydCB7IEZvcm1zTW9kdWxlIH0gZnJvbSAnQGFuZ3VsYXIvZm9ybXMnO1xuaW1wb3J0IHsgUm91dGVyLCBSb3V0ZXJMaW5rIH0gZnJvbSAnQGFuZ3VsYXIvcm91dGVyJztcbmltcG9ydCB7IFN0dWRlbnRBcGlTZXJ2aWNlIH0gZnJvbSAnLi4vLi4vc2VydmljZXMvc3R1ZGVudC1hcGkuc2VydmljZSc7XG5pbXBvcnQgeyBTdHVkZW50RHJhZnQgfSBmcm9tICcuLi8uLi9zZXJ2aWNlcy9zdHVkZW50Lm1vZGVsJztcblxuQENvbXBvbmVudCh7IHNlbGVjdG9yOiAnYXBwLWFkZC1zdHVkZW50LXBhZ2UnLCBpbXBvcnRzOiBbRm9ybXNNb2R1bGUsIFJvdXRlckxpbmtdLCB0ZW1wbGF0ZTogYDxzZWN0aW9uIGNsYXNzPVwicGFuZWwgZm9ybS1wYW5lbFwiPjxhIHJvdXRlckxpbms9XCIvc3R1ZGVudHNcIj7ihpAgQWxsIHN0dWRlbnRzPC9hPjxwIGNsYXNzPVwiZXllYnJvd1wiPlBPU1QgL3N0dWRlbnRzPC9wPjxoMT5SZWdpc3RlciBhIHN0dWRlbnQ8L2gxPjxmb3JtICNzdHVkZW50Rm9ybT1cIm5nRm9ybVwiIChuZ1N1Ym1pdCk9XCJzYXZlKClcIj48bGFiZWw+TmFtZTxpbnB1dCBuYW1lPVwic3R1ZGVudE5hbWVcIiByZXF1aXJlZCBbKG5nTW9kZWwpXT1cImZvcm0uc3R1ZGVudE5hbWVcIiAvPjwvbGFiZWw+PGxhYmVsPkRlcGFydG1lbnQ8aW5wdXQgbmFtZT1cImRlcGFydG1lbnRcIiByZXF1aXJlZCBbKG5nTW9kZWwpXT1cImZvcm0uZGVwYXJ0bWVudFwiIC8+PC9sYWJlbD48bGFiZWw+RW1haWw8aW5wdXQgbmFtZT1cImVtYWlsXCIgcmVxdWlyZWQgZW1haWwgWyhuZ01vZGVsKV09XCJmb3JtLmVtYWlsXCIgLz48L2xhYmVsPjxsYWJlbD5NYXJrczxpbnB1dCBuYW1lPVwibWFya3NcIiByZXF1aXJlZCB0eXBlPVwibnVtYmVyXCIgbWluPVwiMFwiIG1heD1cIjEwMFwiIFsobmdNb2RlbCldPVwiZm9ybS5tYXJrc1wiIC8+PC9sYWJlbD5AaWYgKGVycm9yKSB7IDxwIGNsYXNzPVwiZXJyb3JcIiByb2xlPVwiYWxlcnRcIj57eyBlcnJvciB9fTwvcD4gfTxidXR0b24gdHlwZT1cInN1Ym1pdFwiIFtkaXNhYmxlZF09XCJzdHVkZW50Rm9ybS5pbnZhbGlkIHx8IHNhdmluZ1wiPnt7IHNhdmluZyA/ICdTYXZpbmfigKYnIDogJ1JlZ2lzdGVyJyB9fTwvYnV0dG9uPjwvZm9ybT48L3NlY3Rpb24+YCB9KVxuZXhwb3J0IGNsYXNzIEFkZFN0dWRlbnRQYWdlIHtcbiAgcHJpdmF0ZSByZWFkb25seSBhcGkgPSBpbmplY3QoU3R1ZGVudEFwaVNlcnZpY2UpO1xuICBwcml2YXRlIHJlYWRvbmx5IHJvdXRlciA9IGluamVjdChSb3V0ZXIpO1xuICBwcml2YXRlIHJlYWRvbmx5IGNkciA9IGluamVjdChDaGFuZ2VEZXRlY3RvclJlZik7XG4gIGZvcm06IFN0dWRlbnREcmFmdCA9IHsgc3R1ZGVudE5hbWU6ICcnLCBkZXBhcnRtZW50OiAnJywgZW1haWw6ICcnLCBtYXJrczogMCB9O1xuICBzYXZpbmcgPSBmYWxzZTtcbiAgZXJyb3IgPSAnJztcbiAgc2F2ZSgpOiB2b2lkIHtcbiAgICB0aGlzLnNhdmluZyA9IHRydWU7IHRoaXMuZXJyb3IgPSAnJztcbiAgICB0aGlzLmFwaS5hZGRTdHVkZW50KHRoaXMuZm9ybSkuc3Vic2NyaWJlKHtcbiAgICAgIG5leHQ6IHN0dWRlbnQgPT4gdm9pZCB0aGlzLnJvdXRlci5uYXZpZ2F0ZShbJy9zdHVkZW50cycsIHN0dWRlbnQuc3R1ZGVudElkXSksXG4gICAgICBlcnJvcjogZXJyb3IgPT4geyB0aGlzLmVycm9yID0gYFJlZ2lzdHJhdGlvbiBmYWlsZWQgKCR7ZXJyb3Iuc3RhdHVzIHx8ICduZXR3b3JrIGVycm9yJ30pLmA7IHRoaXMuc2F2aW5nID0gZmFsc2U7IHRoaXMuY2RyLm1hcmtGb3JDaGVjaygpOyB9XG4gICAgfSk7XG4gIH1cbn1cclxuIiwiaW1wb3J0IHsgSHR0cENsaWVudCB9IGZyb20gJ0Bhbmd1bGFyL2NvbW1vbi9odHRwJztcbmltcG9ydCB7IEluamVjdGFibGUsIGluamVjdCB9IGZyb20gJ0Bhbmd1bGFyL2NvcmUnO1xuaW1wb3J0IHsgT2JzZXJ2YWJsZSB9IGZyb20gJ3J4anMnO1xuaW1wb3J0IHsgU3R1ZGVudERyYWZ0LCBTdHVkZW50UmVjb3JkIH0gZnJvbSAnLi9zdHVkZW50Lm1vZGVsJztcblxuQEluamVjdGFibGUoeyBwcm92aWRlZEluOiAncm9vdCcgfSlcbmV4cG9ydCBjbGFzcyBTdHVkZW50QXBpU2VydmljZSB7XG4gIHByaXZhdGUgcmVhZG9ubHkgaHR0cCA9IGluamVjdChIdHRwQ2xpZW50KTtcbiAgcHJpdmF0ZSByZWFkb25seSBlbmRwb2ludCA9ICcvYXBpL3N0dWRlbnRzJztcbiAgZ2V0U3R1ZGVudHMoKTogT2JzZXJ2YWJsZTxTdHVkZW50UmVjb3JkW10+IHsgcmV0dXJuIHRoaXMuaHR0cC5nZXQ8U3R1ZGVudFJlY29yZFtdPih0aGlzLmVuZHBvaW50KTsgfVxuICBnZXRTdHVkZW50QnlJZChpZDogbnVtYmVyKTogT2JzZXJ2YWJsZTxTdHVkZW50UmVjb3JkPiB7IHJldHVybiB0aGlzLmh0dHAuZ2V0PFN0dWRlbnRSZWNvcmQ+KGAke3RoaXMuZW5kcG9pbnR9LyR7aWR9YCk7IH1cbiAgYWRkU3R1ZGVudChzdHVkZW50OiBTdHVkZW50RHJhZnQpOiBPYnNlcnZhYmxlPFN0dWRlbnRSZWNvcmQ+IHsgcmV0dXJuIHRoaXMuaHR0cC5wb3N0PFN0dWRlbnRSZWNvcmQ+KHRoaXMuZW5kcG9pbnQsIHN0dWRlbnQpOyB9XG59XHJcbiIsImltcG9ydCB7IENvbXBvbmVudCB9IGZyb20gJ0Bhbmd1bGFyL2NvcmUnO1xuQENvbXBvbmVudCh7IHNlbGVjdG9yOiAnYXBwLWhvbWUtcGFnZScsIHRlbXBsYXRlOiBgPHNlY3Rpb24gY2xhc3M9XCJ3ZWxjb21lLWNhcmRcIj48cCBjbGFzcz1cImV5ZWJyb3dcIj5Bbmd1bGFyIERheSAzMDwvcD48aDE+U3R1ZGVudCBBUEkgUG9ydGFsPC9oMT48cD5OYXZpZ2F0ZSB0byBzdHVkZW50cyB0byBsb2FkIHJlY29yZHMgZnJvbSB0aGUgU3ByaW5nIERhdGEgSlBBIHNlcnZpY2UgYmFja2VkIGJ5IE15U1FMLjwvcD48YSBjbGFzcz1cImJ1dHRvbi1saW5rXCIgaHJlZj1cIi9zdHVkZW50c1wiPlZpZXcgc3R1ZGVudHM8L2E+PC9zZWN0aW9uPmAgfSlcbmV4cG9ydCBjbGFzcyBIb21lUGFnZSB7fVxyXG4iLCJpbXBvcnQgeyBDb21tb25Nb2R1bGUgfSBmcm9tICdAYW5ndWxhci9jb21tb24nO1xuaW1wb3J0IHsgQ2hhbmdlRGV0ZWN0b3JSZWYsIENvbXBvbmVudCwgT25Jbml0LCBpbmplY3QgfSBmcm9tICdAYW5ndWxhci9jb3JlJztcbmltcG9ydCB7IEFjdGl2YXRlZFJvdXRlLCBSb3V0ZXJMaW5rIH0gZnJvbSAnQGFuZ3VsYXIvcm91dGVyJztcbmltcG9ydCB7IFN0dWRlbnRBcGlTZXJ2aWNlIH0gZnJvbSAnLi4vLi4vc2VydmljZXMvc3R1ZGVudC1hcGkuc2VydmljZSc7XG5pbXBvcnQgeyBTdHVkZW50UmVjb3JkIH0gZnJvbSAnLi4vLi4vc2VydmljZXMvc3R1ZGVudC5tb2RlbCc7XG5cbkBDb21wb25lbnQoeyBzZWxlY3RvcjogJ2FwcC1zdHVkZW50LWRldGFpbC1wYWdlJywgaW1wb3J0czogW0NvbW1vbk1vZHVsZSwgUm91dGVyTGlua10sIHRlbXBsYXRlOiBgPHNlY3Rpb24gY2xhc3M9XCJwYW5lbFwiPjxhIHJvdXRlckxpbms9XCIvc3R1ZGVudHNcIj7ihpAgQWxsIHN0dWRlbnRzPC9hPkBpZiAobG9hZGluZykgeyA8cCBjbGFzcz1cIm5vdGljZVwiPkxvYWRpbmcgc3R1ZGVudOKApjwvcD4gfSBAZWxzZSBpZiAoZXJyb3IpIHsgPHAgY2xhc3M9XCJlcnJvclwiIHJvbGU9XCJhbGVydFwiPnt7IGVycm9yIH19PC9wPiB9IEBlbHNlIGlmIChzdHVkZW50KSB7IDxwIGNsYXNzPVwiZXllYnJvd1wiPlN0dWRlbnQgI3t7IHN0dWRlbnQuc3R1ZGVudElkIH19PC9wPjxoMT57eyBzdHVkZW50LnN0dWRlbnROYW1lIH19PC9oMT48ZGw+PGR0PkRlcGFydG1lbnQ8L2R0PjxkZD57eyBzdHVkZW50LmRlcGFydG1lbnQgfX08L2RkPjxkdD5FbWFpbDwvZHQ+PGRkPnt7IHN0dWRlbnQuZW1haWwgfX08L2RkPjxkdD5NYXJrczwvZHQ+PGRkPnt7IHN0dWRlbnQubWFya3MgfX08L2RkPjwvZGw+IH08L3NlY3Rpb24+YCB9KVxuZXhwb3J0IGNsYXNzIFN0dWRlbnREZXRhaWxQYWdlIGltcGxlbWVudHMgT25Jbml0IHtcbiAgcHJpdmF0ZSByZWFkb25seSByb3V0ZSA9IGluamVjdChBY3RpdmF0ZWRSb3V0ZSk7XG4gIHByaXZhdGUgcmVhZG9ubHkgYXBpID0gaW5qZWN0KFN0dWRlbnRBcGlTZXJ2aWNlKTtcbiAgcHJpdmF0ZSByZWFkb25seSBjZHIgPSBpbmplY3QoQ2hhbmdlRGV0ZWN0b3JSZWYpO1xuICBzdHVkZW50PzogU3R1ZGVudFJlY29yZDtcbiAgbG9hZGluZyA9IHRydWU7XG4gIGVycm9yID0gJyc7XG4gIG5nT25Jbml0KCk6IHZvaWQge1xuICAgIGNvbnN0IGlkID0gTnVtYmVyKHRoaXMucm91dGUuc25hcHNob3QucGFyYW1NYXAuZ2V0KCdpZCcpKTtcbiAgICBpZiAoIU51bWJlci5pc0ludGVnZXIoaWQpIHx8IGlkIDwgMSkgeyB0aGlzLmVycm9yID0gJ1RoZSBzdHVkZW50IElEIGlzIGludmFsaWQuJzsgdGhpcy5sb2FkaW5nID0gZmFsc2U7IHJldHVybjsgfVxuICAgIHRoaXMuYXBpLmdldFN0dWRlbnRCeUlkKGlkKS5zdWJzY3JpYmUoe1xuICAgICAgbmV4dDogc3R1ZGVudCA9PiB7IHRoaXMuc3R1ZGVudCA9IHN0dWRlbnQ7IHRoaXMubG9hZGluZyA9IGZhbHNlOyB0aGlzLmNkci5tYXJrRm9yQ2hlY2soKTsgfSxcbiAgICAgIGVycm9yOiBlcnJvciA9PiB7IHRoaXMuZXJyb3IgPSBlcnJvci5zdGF0dXMgPT09IDQwNCA/ICdTdHVkZW50IG5vdCBmb3VuZC4nIDogJ0NvdWxkIG5vdCByZWFjaCB0aGUgc3R1ZGVudCBBUEkuJzsgdGhpcy5sb2FkaW5nID0gZmFsc2U7IHRoaXMuY2RyLm1hcmtGb3JDaGVjaygpOyB9XG4gICAgfSk7XG4gIH1cbn1cclxuIiwiaW1wb3J0IHsgQ29tbW9uTW9kdWxlIH0gZnJvbSAnQGFuZ3VsYXIvY29tbW9uJztcbmltcG9ydCB7IENoYW5nZURldGVjdG9yUmVmLCBDb21wb25lbnQsIE9uSW5pdCwgaW5qZWN0IH0gZnJvbSAnQGFuZ3VsYXIvY29yZSc7XG5pbXBvcnQgeyBSb3V0ZXJMaW5rIH0gZnJvbSAnQGFuZ3VsYXIvcm91dGVyJztcbmltcG9ydCB7IFN0dWRlbnRBcGlTZXJ2aWNlIH0gZnJvbSAnLi4vLi4vc2VydmljZXMvc3R1ZGVudC1hcGkuc2VydmljZSc7XG5pbXBvcnQgeyBTdHVkZW50UmVjb3JkIH0gZnJvbSAnLi4vLi4vc2VydmljZXMvc3R1ZGVudC5tb2RlbCc7XG5cbkBDb21wb25lbnQoeyBzZWxlY3RvcjogJ2FwcC1zdHVkZW50cy1wYWdlJywgaW1wb3J0czogW0NvbW1vbk1vZHVsZSwgUm91dGVyTGlua10sIHRlbXBsYXRlOiBgPHNlY3Rpb24gY2xhc3M9XCJwYW5lbFwiPjxkaXYgY2xhc3M9XCJoZWFkaW5nXCI+PGRpdj48cCBjbGFzcz1cImV5ZWJyb3dcIj5IVFRQIENsaWVudCDCtyBTcHJpbmcgQm9vdCDCtyBNeVNRTDwvcD48aDE+U3R1ZGVudHM8L2gxPjwvZGl2PjxhIGNsYXNzPVwiYnV0dG9uLWxpbmtcIiByb3V0ZXJMaW5rPVwiL2FkZC1zdHVkZW50XCI+QWRkIHN0dWRlbnQ8L2E+PC9kaXY+XG5AaWYgKGxvYWRpbmcpIHsgPHAgY2xhc3M9XCJub3RpY2VcIj5Mb2FkaW5nIHN0dWRlbnQgcmVjb3Jkc+KApjwvcD4gfVxuQGlmIChlcnJvcikgeyA8cCBjbGFzcz1cImVycm9yXCIgcm9sZT1cImFsZXJ0XCI+e3sgZXJyb3IgfX08L3A+PGJ1dHRvbiB0eXBlPVwiYnV0dG9uXCIgKGNsaWNrKT1cImxvYWQoKVwiPlJldHJ5PC9idXR0b24+IH1cbkBpZiAoIWxvYWRpbmcgJiYgIWVycm9yKSB7IDxwIGNsYXNzPVwibm90aWNlXCI+e3sgc3R1ZGVudHMubGVuZ3RoIH19IHJlY29yZChzKSByZWNlaXZlZCBmcm9tIHRoZSBBUEkuPC9wPjxkaXYgY2xhc3M9XCJ0YWJsZS13cmFwXCI+PHRhYmxlPjx0aGVhZD48dHI+PHRoPklEPC90aD48dGg+TmFtZTwvdGg+PHRoPkRlcGFydG1lbnQ8L3RoPjx0aD5FbWFpbDwvdGg+PHRoPk1hcmtzPC90aD48L3RyPjwvdGhlYWQ+PHRib2R5PkBmb3IgKHN0dWRlbnQgb2Ygc3R1ZGVudHM7IHRyYWNrIHN0dWRlbnQuc3R1ZGVudElkKSB7IDx0cj48dGQ+e3sgc3R1ZGVudC5zdHVkZW50SWQgfX08L3RkPjx0ZD48YSBbcm91dGVyTGlua109XCJbJy9zdHVkZW50cycsIHN0dWRlbnQuc3R1ZGVudElkXVwiPnt7IHN0dWRlbnQuc3R1ZGVudE5hbWUgfX08L2E+PC90ZD48dGQ+e3sgc3R1ZGVudC5kZXBhcnRtZW50IH19PC90ZD48dGQ+e3sgc3R1ZGVudC5lbWFpbCB9fTwvdGQ+PHRkPnt7IHN0dWRlbnQubWFya3MgfX08L3RkPjwvdHI+IH0gQGVtcHR5IHsgPHRyPjx0ZCBjb2xzcGFuPVwiNVwiPk5vIHJlY29yZHMgcmV0dXJuZWQuPC90ZD48L3RyPiB9PC90Ym9keT48L3RhYmxlPjwvZGl2PiB9XG48L3NlY3Rpb24+YCB9KVxuZXhwb3J0IGNsYXNzIFN0dWRlbnRzUGFnZSBpbXBsZW1lbnRzIE9uSW5pdCB7XG4gIHByaXZhdGUgcmVhZG9ubHkgYXBpID0gaW5qZWN0KFN0dWRlbnRBcGlTZXJ2aWNlKTtcbiAgcHJpdmF0ZSByZWFkb25seSBjZHIgPSBpbmplY3QoQ2hhbmdlRGV0ZWN0b3JSZWYpO1xuICBzdHVkZW50czogU3R1ZGVudFJlY29yZFtdID0gW107XG4gIGxvYWRpbmcgPSB0cnVlO1xuICBlcnJvciA9ICcnO1xuICBuZ09uSW5pdCgpOiB2b2lkIHsgdGhpcy5sb2FkKCk7IH1cbiAgbG9hZCgpOiB2b2lkIHtcbiAgICB0aGlzLmxvYWRpbmcgPSB0cnVlOyB0aGlzLmVycm9yID0gJyc7XG4gICAgdGhpcy5hcGkuZ2V0U3R1ZGVudHMoKS5zdWJzY3JpYmUoe1xuICAgICAgbmV4dDogc3R1ZGVudHMgPT4geyB0aGlzLnN0dWRlbnRzID0gc3R1ZGVudHM7IHRoaXMubG9hZGluZyA9IGZhbHNlOyB0aGlzLmNkci5tYXJrRm9yQ2hlY2soKTsgfSxcbiAgICAgIGVycm9yOiBlcnJvciA9PiB7IHRoaXMuZXJyb3IgPSBgQ291bGQgbm90IGxvYWQgc3R1ZGVudHMgKCR7ZXJyb3Iuc3RhdHVzIHx8ICduZXR3b3JrIGVycm9yJ30pLiBDaGVjayB0aGUgU3ByaW5nIEFQSSBhbmQgdHJ5IGFnYWluLmA7IHRoaXMubG9hZGluZyA9IGZhbHNlOyB0aGlzLmNkci5tYXJrRm9yQ2hlY2soKTsgfVxuICAgIH0pO1xuICB9XG59XHJcbiIsImltcG9ydCB7IFJvdXRlcyB9IGZyb20gJ0Bhbmd1bGFyL3JvdXRlcic7XG5pbXBvcnQgeyBBZGRTdHVkZW50UGFnZSB9IGZyb20gJy4vcGFnZXMvYWRkLXN0dWRlbnQvYWRkLXN0dWRlbnQucGFnZSc7XG5pbXBvcnQgeyBIb21lUGFnZSB9IGZyb20gJy4vcGFnZXMvaG9tZS9ob21lLnBhZ2UnO1xuaW1wb3J0IHsgU3R1ZGVudERldGFpbFBhZ2UgfSBmcm9tICcuL3BhZ2VzL3N0dWRlbnQtZGV0YWlsL3N0dWRlbnQtZGV0YWlsLnBhZ2UnO1xuaW1wb3J0IHsgU3R1ZGVudHNQYWdlIH0gZnJvbSAnLi9wYWdlcy9zdHVkZW50cy9zdHVkZW50cy5wYWdlJztcblxuZXhwb3J0IGNvbnN0IHJvdXRlczogUm91dGVzID0gW1xuICB7IHBhdGg6ICdob21lJywgY29tcG9uZW50OiBIb21lUGFnZSB9LFxuICB7IHBhdGg6ICdzdHVkZW50cycsIGNvbXBvbmVudDogU3R1ZGVudHNQYWdlIH0sXG4gIHsgcGF0aDogJ3N0dWRlbnRzLzppZCcsIGNvbXBvbmVudDogU3R1ZGVudERldGFpbFBhZ2UgfSxcbiAgeyBwYXRoOiAnYWRkLXN0dWRlbnQnLCBjb21wb25lbnQ6IEFkZFN0dWRlbnRQYWdlIH0sXG4gIHsgcGF0aDogJycsIHBhdGhNYXRjaDogJ2Z1bGwnLCByZWRpcmVjdFRvOiAnaG9tZScgfSxcbiAgeyBwYXRoOiAnKionLCByZWRpcmVjdFRvOiAnaG9tZScgfVxuXTtcclxuIiwiaW1wb3J0IHsgQ29tcG9uZW50IH0gZnJvbSAnQGFuZ3VsYXIvY29yZSc7XG5pbXBvcnQgeyBSb3V0ZXJMaW5rLCBSb3V0ZXJPdXRsZXQgfSBmcm9tICdAYW5ndWxhci9yb3V0ZXInO1xuQENvbXBvbmVudCh7IHNlbGVjdG9yOiAnYXBwLXJvb3QnLCBpbXBvcnRzOiBbUm91dGVyTGluaywgUm91dGVyT3V0bGV0XSwgdGVtcGxhdGVVcmw6ICcuL2FwcC5odG1sJywgc3R5bGVVcmw6ICcuL2FwcC5jc3MnIH0pXG5leHBvcnQgY2xhc3MgQXBwIHt9XHJcbiIsIjxoZWFkZXIgY2xhc3M9XCJzaXRlLWhlYWRlclwiPjxhIGNsYXNzPVwiYnJhbmRcIiByb3V0ZXJMaW5rPVwiL2hvbWVcIj5XVE4gU3R1ZGVudCBQb3J0YWw8L2E+PG5hdj48YSByb3V0ZXJMaW5rPVwiL2hvbWVcIiByb3V0ZXJMaW5rQWN0aXZlPVwiYWN0aXZlXCI+SG9tZTwvYT48YSByb3V0ZXJMaW5rPVwiL3N0dWRlbnRzXCIgcm91dGVyTGlua0FjdGl2ZT1cImFjdGl2ZVwiPlN0dWRlbnRzPC9hPjwvbmF2PjwvaGVhZGVyPjxtYWluIGNsYXNzPVwicGFnZS1zaGVsbFwiPjxyb3V0ZXItb3V0bGV0IC8+PC9tYWluPjxmb290ZXIgY2xhc3M9XCJzaXRlLWZvb3RlclwiPldpcHJvIFRhbGVudE5leHQgfCBBbmd1bGFyIFJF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LDJCQUFBO0FBQUksTUFBQSw2QkFBQSxHQUFBLEtBQUEsRUFBSyxHQUFBLEtBQUEsQ0FBQTtBQUFnRCxNQUFBLHFCQUFBLEdBQUEsTUFBQTtBQUFJLE1BQUEsMkJBQUE7QUFBSSxNQUFBLDZCQUFBLEdBQUEsS0FBQSxDQUFBO0FBQW9ELE1BQUEscUJBQUEsR0FBQSxVQUFBO0FBQVEsTUFBQSwyQkFBQSxFQUFJLEVBQU07QUFBUyxNQUFBLDZCQUFBLEdBQUEsUUFBQSxDQUFBO0FBQXlCLE1BQUEsd0JBQUEsR0FBQSxlQUFBO0FBQWlCLE1BQUEsMkJBQUE7QUFBTyxNQUFBLDZCQUFBLElBQUEsVUFBQSxDQUFBO0FBQTRCLE1BQUEscUJBQUEsSUFBQSw2Q0FBQTtBQUEyQyxNQUFBLDJCQUFBOztvQkRFN1NBLGFBQVksWUFBWSxHQUFBLFFBQUEsQ0FBQSx3MUZBQUEsRUFBQSxDQUFBOzs7Z0ZBQ3hELEtBQUcsQ0FBQTtVQURmRDt1QkFBc0IsWUFBVSxTQUFXLENBQUNDLGFBQVksWUFBWSxHQUFDLFVBQUEsMldBQUEsUUFBQSxDQUFBLDhvRUFBQSxFQUFBLENBQUE7Ozs7aUZBQ3pELEtBQUcsRUFBQSxXQUFBLE9BQUEsVUFBQSxrQkFBQSxZQUFBLEVBQUEsQ0FBQTtBQUFBLEdBQUE7Ozs7Ozs7K0RBQUgsS0FBRyxFQUFBLFNBQUEsQ0FBQUMsR0FBQSxHQUFBLENBQUFELGFBQUEsY0FBQUQsVUFBQSxHQUFBLGFBQUEsRUFBQSxDQUFBO0VBQUE7QUFBQSxHQUFBLE9BQUEsY0FBQSxlQUFBLGNBQUEsWUFBQSxLQUFBLElBQUEsQ0FBQTtBQUFBLEdBQUEsT0FBQSxjQUFBLGVBQUEsZUFBQSxZQUFBLE9BQUEsWUFBQSxJQUFBLEdBQUEsNEJBQUEsT0FBQSxFQUFBLE9BQUEsTUFBQSxZQUFBLEVBQUEsU0FBQSxDQUFBO0FBQUEsR0FBQTs7O0FSQ2hCLHFCQUFxQixLQUFLLFNBQVMsRUFDaEMsTUFBTSxDQUFDLFFBQVEsUUFBUSxNQUFNLEdBQUcsQ0FBQzsiLCJuYW1lcyI6WyJpbmplY3QiLCJpbmplY3QiLCJpMCIsIkNvbXBvbmVudCIsImkwIiwiQ2hhbmdlRGV0ZWN0b3JSZWYiLCJDb21wb25lbnQiLCJpbmplY3QiLCJSb3V0ZXJMaW5rIiwiaW5qZWN0IiwiQ2hhbmdlRGV0ZWN0b3JSZWYiLCJSb3V0ZXJMaW5rIiwiQ29tcG9uZW50IiwiaTAiLCJpMSIsIkNvbW1vbk1vZHVsZSIsIkNoYW5nZURldGVjdG9yUmVmIiwiQ29tcG9uZW50IiwiaW5qZWN0IiwiUm91dGVyTGluayIsImluamVjdCIsIkNoYW5nZURldGVjdG9yUmVmIiwiQ29tbW9uTW9kdWxlIiwiUm91dGVyTGluayIsIkNvbXBvbmVudCIsImkwIiwiaTEiLCJDb21wb25lbnQiLCJSb3V0ZXJMaW5rIiwiaTAiXX0=

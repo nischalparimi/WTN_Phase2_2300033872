@@ -1,0 +1,11 @@
+﻿<section class="profile">
+  <div class="profile-heading"><div><p class="eyebrow">Student profile</p><h2>{{ studentName }}</h2></div><span class="badge">{{ department }}</span></div>
+  <label for="studentName">Student name</label>
+  <input id="studentName" [(ngModel)]="studentName" />
+  <label for="department">Department</label>
+  <input id="department" [(ngModel)]="department" />
+  <label for="marks">Marks</label>
+  <input id="marks" type="number" min="0" max="100" [(ngModel)]="marks" />
+  <p class="result" [class.hidden]="!profileVisible">{{ studentName }} has {{ marks }} marks in {{ department }}.</p>
+  <button type="button" (click)="toggleProfile()">{{ profileVisible ? 'Hide' : 'Show' }} profile summary</button>
+</section>

@@ -1,0 +1,22 @@
+.site-header { display: flex; align-items: center; gap: 2rem; padding: .85rem max(1rem, calc((100% - 72rem) / 2)); background: #183b33; color: #fff; }
+.brand { flex: 0 0 auto; color: #d5f3e6; font-weight: 700; text-decoration: none; }
+nav { display: flex; flex: 1; flex-wrap: wrap; gap: .4rem; }
+nav a, .account a { padding: .45rem .6rem; border-radius: .35rem; color: #e7f1ec; text-decoration: none; }
+nav a.active, nav a:hover, .account a:hover { background: #2b5b4e; }
+.account { display: flex; align-items: center; gap: .5rem; color: #d5f3e6; font-size: .88rem; }
+.text-button { padding: .4rem .55rem; border: 1px solid #71968a; border-radius: .35rem; background: transparent; color: #fff; cursor: pointer; }
+.main-content { width: min(100% - 2rem, 72rem); min-height: calc(100vh - 8rem); margin: 0 auto; padding: 3rem 0; }
+.page-card { max-width: 48rem; padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #d5e4df; border-radius: .9rem; background: #fff; }
+.eyebrow { margin: 0 0 .6rem; color: #236b5b; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+h1 { margin: 0 0 .7rem; color: #183b33; font-size: clamp(2rem, 5vw, 3rem); }
+.page-card > p:not(.eyebrow) { color: #52645e; }
+.primary-link, .login-card button { display: inline-block; margin-top: .5rem; padding: .65rem .9rem; border: 0; border-radius: .45rem; background: #236b5b; color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+.page-card ul { display: grid; gap: .7rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+.page-card li { display: grid; gap: .2rem; padding: .8rem; border: 1px solid #e2ece7; border-radius: .5rem; }
+.page-card li span { color: #52645e; font-size: .88rem; }
+.login-card form { display: grid; gap: .5rem; max-width: 22rem; }
+.login-card label { color: #52645e; font-weight: 600; }
+.login-card input { padding: .65rem; border: 1px solid #bed2c9; border-radius: .4rem; font: inherit; }
+.login-card button { justify-self: start; }
+footer { padding: 1.2rem; background: #183b33; color: #d4e5de; text-align: center; font-size: .85rem; }
+@media (max-width: 52rem) { .site-header { align-items: flex-start; flex-wrap: wrap; gap: .5rem; } nav { order: 3; flex-basis: 100%; } .account { margin-left: auto; } }

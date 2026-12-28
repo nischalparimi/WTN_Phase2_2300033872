@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Asha Rao", "department": "Computer Science", "email": "asha@example.com" },
+  { "id": 2, "name": "Rahul Das", "department": "Information Technology", "email": "rahul@example.com" },
+  { "id": 3, "name": "Meera Shah", "department": "Electronics", "email": "meera@example.com" }
+]

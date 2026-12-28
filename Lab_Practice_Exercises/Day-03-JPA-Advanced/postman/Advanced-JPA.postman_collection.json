@@ -1,0 +1,11 @@
+﻿{
+  "info": { "name": "Advanced JPA - Lab 03", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8083" }],
+  "item": [
+    { "name": "Register student with relationships", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Nila Sen\",\"email\":\"nila@example.com\",\"marks\":93,\"departmentName\":\"Computer Science\",\"street\":\"Main Road\",\"city\":\"Pune\",\"postalCode\":\"411001\",\"courses\":[\"Java\",\"Spring Boot\"]}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/students" } },
+    { "name": "Paginated students", "request": { "method": "GET", "url": "{{baseUrl}}/students?page=0&size=5&sortBy=studentName&direction=asc" } },
+    { "name": "Filter by department", "request": { "method": "GET", "url": "{{baseUrl}}/students?department=Computer%20Science" } },
+    { "name": "Sort by marks descending", "request": { "method": "GET", "url": "{{baseUrl}}/students/sorted?by=marks&direction=desc" } },
+    { "name": "Custom JPQL high scorers", "request": { "method": "GET", "url": "{{baseUrl}}/students/high-scorers?minimumMarks=80" } }
+  ]
+}

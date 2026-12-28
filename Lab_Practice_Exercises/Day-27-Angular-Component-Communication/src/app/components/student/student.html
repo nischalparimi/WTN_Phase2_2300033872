@@ -1,0 +1,10 @@
+﻿<section class="student-list">
+  @for (student of students; track student.id) {
+    <app-student-card [student]="student" (selected)="selectStudent($event)" />
+  }
+</section>
+@if (selectedStudent; as student) {
+  <aside class="selection" aria-live="polite"><strong>Selected:</strong> {{ student.name }} ({{ student.department }})</aside>
+} @else {
+  <aside class="selection muted">Choose a card to view the selected student.</aside>
+}

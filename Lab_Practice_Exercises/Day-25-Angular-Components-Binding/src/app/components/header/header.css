@@ -1,0 +1,3 @@
+:host { display: block; }
+.site-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem max(1rem, calc((100% - 68rem) / 2)); background: #183b33; color: #e7f1ec; }
+.brand { color: #b7edda; font-weight: 800; letter-spacing: .08em; text-decoration: none; }

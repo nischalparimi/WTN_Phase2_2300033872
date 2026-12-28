@@ -1,0 +1,64 @@
+# Backend Lab 02: Spring Data JPA
+
+## Objective
+Connect a Spring Boot student API to MySQL using Spring Data JPA and derived repository queries.
+
+## Concepts covered
+JPA entities, generated IDs, `JpaRepository`, persistence operations, derived query methods, datasource configuration, environment variables, and H2-backed repository tests.
+
+## Requirements
+- JDK 21 (the workstation has JDK 25; the project compiles for Java 21)
+- Maven 3.9+
+- MySQL 8.4, or Docker Desktop with its Linux engine running
+- Postman for HTTP checks
+
+## Start MySQL with Docker
+Docker Desktop and Docker CLI are installed. The Lab 02 Compose file exposes MySQL at host port 3307 because port 3306 was already occupied. In this folder:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Replace both sample values in `.env` with private passwords. Do not commit `.env`. Start the database and wait until it is healthy:
+
+```powershell
+docker compose up -d
+docker compose ps
+```
+
+For an existing MySQL installation, run `sql/studentdb.sql` to create the database. After the API creates the table, run `sql/verify-students.sql` to inspect saved rows. Set connection values in PowerShell before starting the API:
+
+```powershell
+$env:DB_URL = 'jdbc:mysql://localhost:3307/studentdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
+$env:DB_USERNAME = 'studentapp'
+$env:DB_PASSWORD = '<the password you set in .env>'
+```
+
+The password is supplied through the environment and is not stored in project source. Hibernate creates/updates the `students` table on first startup.
+
+## Run and test
+
+```powershell
+mvn test
+mvn spring-boot:run
+```
+
+The API listens at `http://localhost:8082`. Import `postman/Student-Data-JPA.postman_collection.json` and try list, get-by-ID, create, department filter, exact-name filter, marks filter, and delete. Filter examples:
+
+- `GET /students?department=Computer%20Science`
+- `GET /students?name=Asha%20Rao`
+- `GET /students?marksGreaterThan=80`
+
+The collection's POST request creates a persistent record; use a unique email for repeated requests. After running the API, execute the SELECT statements in `sql/verify-students.sql` to confirm saved records in MySQL Workbench.
+
+## Expected output
+Repository tests use an in-memory H2 database in MySQL compatibility mode. The MySQL-backed API returns stored rows as JSON; IDs depend on prior inserts.
+
+## Verification
+Verified on 28 Dec 2026 with Maven 3.9.9, Spring Boot 3.5.6, MySQL 8.4.13, and the installed Java 25.0.1 runtime (source compiled with `--release 21`).
+
+- `mvn test`: **BUILD SUCCESS** â€” 4 repository tests, 0 failures.
+- Live database checks: GET list 200; POST 201 (generated ID 1); GET by ID 200; department, exact-name, and marks filters returned the created row.
+- A direct query in MySQL returned `1 | Nila Sen | Computer Science | nila.sen@example.com | 93`.
+- Screenshots are pending genuine Postman and MySQL Workbench captures. None have been fabricated.

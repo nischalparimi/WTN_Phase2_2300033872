@@ -1,0 +1,6 @@
+﻿<section class="controls"><button type="button" (click)="changeStudent()">Change child input</button><button type="button" (click)="mounted = !mounted">{{ mounted ? 'Destroy child' : 'Mount child' }}</button></section>
+@if (mounted) {
+  <app-student-lifecycle [studentId]="studentId" (destroyed)="onDestroyed($event)"><span>Projected content: student cohort 2026</span></app-student-lifecycle>
+} @else {
+  <p class="destroyed">Child is unmounted. {{ lastDestroyed }}</p>
+}

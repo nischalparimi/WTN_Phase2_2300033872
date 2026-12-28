@@ -1,0 +1,22 @@
+﻿<section class="forms-grid">
+  <form class="form-card" #templateForm="ngForm" (ngSubmit)="submitTemplate()"><p class="eyebrow">Template-driven</p><h2>Registration form</h2>
+    <label>Student name<input name="studentName" required minlength="3" [(ngModel)]="templateModel.studentName" #templateName="ngModel" /><small *ngIf="templateName.invalid && templateName.touched">Enter at least 3 characters.</small></label>
+    <label>Roll number<input name="rollNumber" required pattern="[A-Za-z0-9-]{4,12}" [(ngModel)]="templateModel.rollNumber" #templateRoll="ngModel" /><small *ngIf="templateRoll.invalid && templateRoll.touched">Use 4–12 letters, digits, or hyphens.</small></label>
+    <label>Email<input name="email" type="email" required email [(ngModel)]="templateModel.email" #templateEmail="ngModel" /><small *ngIf="templateEmail.invalid && templateEmail.touched">Enter a valid email.</small></label>
+    <label>Department<select name="department" required [(ngModel)]="templateModel.department"><option value="">Select department</option><option>Computer Science</option><option>Information Technology</option><option>Electronics</option></select></label>
+    <label>Gender<select name="gender" required [(ngModel)]="templateModel.gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></label>
+    <label>Marks<input name="marks" type="number" required min="0" max="100" [(ngModel)]="templateModel.marks" /></label>
+    <button type="submit" [disabled]="templateForm.invalid || saving">Submit registration</button>
+  </form>
+  <form class="form-card" [formGroup]="reactiveForm" (ngSubmit)="submitReactive()"><p class="eyebrow">Reactive</p><h2>Registration form</h2>
+    <label>Student name<input formControlName="studentName" /><small *ngIf="isInvalid('studentName')">Name is required (minimum 3 characters).</small></label>
+    <label>Roll number<input formControlName="rollNumber" /><small *ngIf="isInvalid('rollNumber')">Use 4–12 letters, digits, or hyphens.</small></label>
+    <label>Email<input type="email" formControlName="email" /><small *ngIf="isInvalid('email')">Enter a valid email.</small></label>
+    <label>Department<select formControlName="department"><option value="">Select department</option><option>Computer Science</option><option>Information Technology</option><option>Electronics</option></select><small *ngIf="isInvalid('department')">Choose a department.</small></label>
+    <label>Gender<select formControlName="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select><small *ngIf="isInvalid('gender')">Choose a gender option.</small></label>
+    <label>Marks<input type="number" formControlName="marks" /><small *ngIf="isInvalid('marks')">Marks must be between 0 and 100.</small></label>
+    <button type="submit" [disabled]="saving">Submit registration</button>
+  </form>
+</section>
+<p class="api-status" aria-live="polite">{{ statusMessage }}</p>
+<section class="preview-grid"><article *ngIf="templateResult" class="preview"><h3>Template form submitted</h3><p>{{ templateResult.studentName }} · {{ templateResult.rollNumber }} · {{ templateResult.department }} · {{ templateResult.email }} · {{ templateResult.gender }} · {{ templateResult.marks }} marks</p></article><article *ngIf="reactiveResult" class="preview"><h3>Reactive form submitted</h3><p>{{ reactiveResult.studentName }} · {{ reactiveResult.rollNumber }} · {{ reactiveResult.department }} · {{ reactiveResult.email }} · {{ reactiveResult.gender }} · {{ reactiveResult.marks }} marks</p></article></section>

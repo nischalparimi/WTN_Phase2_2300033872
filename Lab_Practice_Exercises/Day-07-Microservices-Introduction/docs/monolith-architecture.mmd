@@ -1,0 +1,19 @@
+﻿flowchart LR
+    Client[Postman / Client] --> App[One Spring Boot Application]
+    subgraph Monolith[Student Management Monolith]
+      Student[Student Module]
+      Course[Course Module]
+      Marks[Marks Module]
+      Department[Department Module]
+      Student --> Department
+      Student --> Course
+      Marks --> Student
+    end
+    App --> Student
+    App --> Course
+    App --> Marks
+    App --> Department
+    Student --> DB[(Shared in-memory store)]
+    Course --> DB
+    Marks --> DB
+    Department --> DB

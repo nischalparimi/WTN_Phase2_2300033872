@@ -1,0 +1,18 @@
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.site-header, .site-footer { display: flex; align-items: center; justify-content: space-between; padding: 1rem max(1.5rem, calc((100% - 68rem) / 2)); background: #183b33; color: #fff; }
+.brand { color: #b7edda; font-size: 1.15rem; font-weight: 800; letter-spacing: .08em; text-decoration: none; }
+main { width: min(100% - 2rem, 68rem); margin: 0 auto; flex: 1; padding: 3rem 0; }
+.intro { margin-bottom: 1.75rem; }
+.eyebrow { margin: 0 0 .6rem; color: #236b5b; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.intro h1 { margin: 0; color: #183b33; font-size: clamp(2rem, 5vw, 3rem); }
+.intro > p:last-child { margin: .7rem 0 0; color: #52645e; }
+.student-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.student-card { padding: 1.25rem; border: 1px solid #d5e4df; border-radius: .8rem; background: #fff; }
+.card-heading { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.student-number { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: #dff4eb; color: #236b5b; font-size: .75rem; font-weight: 700; }
+.card-heading h2 { margin: 0; color: #183b33; font-size: 1.1rem; }
+.student-details { display: grid; gap: .6rem; margin: 0; }
+.student-details div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .5rem; font-size: .88rem; }
+.student-details dt { color: #52645e; font-weight: 600; }
+.student-details dd { margin: 0; overflow-wrap: anywhere; color: #183b33; }
+.site-footer { justify-content: center; margin-top: 2rem; color: #d4e5de; font-size: .85rem; }

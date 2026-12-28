@@ -1,0 +1,12 @@
+﻿{
+  "info": { "name": "Student REST API - Lab 01", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }],
+  "item": [
+    { "name": "List students", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+    { "name": "Get student 1", "request": { "method": "GET", "url": "{{baseUrl}}/students/1" } },
+    { "name": "Get missing student", "request": { "method": "GET", "url": "{{baseUrl}}/students/999" } },
+    { "name": "Create student", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Meera Shah\",\"department\":\"Computer Science\",\"email\":\"meera@example.com\",\"marks\":91}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/students" } },
+    { "name": "Update student 1", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Asha Rao Updated\",\"department\":\"Computer Science\",\"email\":\"asha.updated@example.com\",\"marks\":90}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/students/1" } },
+    { "name": "Delete student 1", "request": { "method": "DELETE", "url": "{{baseUrl}}/students/1" } }
+  ]
+}

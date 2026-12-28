@@ -1,0 +1,11 @@
+﻿{
+  "info": { "name": "Student Validation - Lab 04", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8084" }],
+  "item": [
+    { "name": "List students", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+    { "name": "Get missing student", "request": { "method": "GET", "url": "{{baseUrl}}/students/999" } },
+    { "name": "Create valid student", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Meera Shah\",\"department\":\"Computer Science\",\"email\":\"meera@example.com\",\"marks\":91}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/students" } },
+    { "name": "Invalid name and email", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\" \",\"department\":\"CS\",\"email\":\"bad\",\"marks\":80}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/students" } },
+    { "name": "Invalid marks", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Meera Shah\",\"department\":\"CS\",\"email\":\"meera@example.com\",\"marks\":101}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/students" } }
+  ]
+}

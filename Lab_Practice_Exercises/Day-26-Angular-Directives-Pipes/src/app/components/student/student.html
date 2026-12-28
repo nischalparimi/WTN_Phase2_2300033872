@@ -1,0 +1,43 @@
+﻿<section class="toolbar">
+  <div><p class="eyebrow">Angular Day 26</p><h2>Student Directory</h2></div>
+  <label>Department
+    <select [value]="selectedDepartment" (change)="setDepartment($event)">
+      @for (department of departments; track department) { <option [value]="department">{{ department }}</option> }
+    </select>
+  </label>
+  <label>View
+    <select [(ngModel)]="viewMode"><option value="cards">Cards</option><option value="table">Table</option></select>
+  </label>
+</section>
+<p class="count">Showing {{ filteredStudents.length }} of {{ students.length }} students · Updated {{ today | date:'mediumDate' }}</p>
+@if (filteredStudents.length > 0) {
+  @switch (viewMode) {
+    @case ('cards') {
+      <section class="grid">
+        @for (student of filteredStudents; track student.id) {
+          <article class="student-card" [ngClass]="{ active: student.active, inactive: !student.active }">
+            <div class="top"><span class="id">#{{ student.id }}</span><span class="status" [ngStyle]="{ color: student.active ? '#137255' : '#a24b28' }">{{ student.active ? 'Active' : 'Alumni' }}</span></div>
+            <h3>{{ student.name | uppercase }}</h3><p>{{ student.name | lowercase }}</p>
+            <span class="department">{{ student.department }}</span>
+            <div class="metrics"><span><small>Average</small><b>{{ student.marks | number:'1.1-2' }}%</b></span><span><small>Annual fee</small><b>{{ student.fee | currency:'INR':'symbol':'1.0-0' }}</b></span></div>
+          </article>
+        }
+      </section>
+    }
+    @case ('table') {
+      <table><thead><tr><th>Name</th><th>Department</th><th>Marks</th><th>Joined</th></tr></thead><tbody>
+        @for (student of filteredStudents; track student.id) { <tr><td>{{ student.name }}</td><td>{{ student.department }}</td><td>{{ student.marks | number:'1.1-2' }}</td><td>{{ student.enrolledOn | date:'mediumDate' }}</td></tr> }
+      </tbody></table>
+    }
+    @default { <p>Choose a view to continue.</p> }
+  }
+} @else { <p class="empty">No students match this department.</p> }
+<section class="legacy-example">
+  <h3>Structural directive equivalents</h3>
+  <p *ngIf="filteredStudents.length" [ngSwitch]="viewMode">
+    <span *ngSwitchCase="'cards'">Card view uses <code>*ngFor</code> below.</span>
+    <span *ngSwitchCase="'table'">Table view is selected.</span>
+    <span *ngSwitchDefault>Default view.</span>
+  </p>
+  <ul><li *ngFor="let department of departments.slice(1)">{{ department }}</li></ul>
+</section>

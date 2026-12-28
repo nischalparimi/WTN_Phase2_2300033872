@@ -1,0 +1,44 @@
+﻿# Day 30: Angular Routing and REST API Integration
+
+## Objective
+
+Use Angular routes and `HttpClient` to read and create records through the Spring Data JPA API backed by the Lab 02 MySQL database.
+
+## Requirements
+
+Node.js 22.12+ (Node 22 line), npm 10+, Angular 21 dependencies from the lockfile, and the Day 02 Spring Boot/MySQL service.
+
+## Routes
+
+- `/home`: landing page.
+- `/students`: loading state, API-backed list, errors, and links to details.
+- `/students/:id`: dynamic student detail lookup.
+- `/add-student`: validated template-driven registration form posting to Spring.
+
+## Start the backend
+
+Start MySQL according to `Day-02-Spring-Data-JPA/README.md`, then run that Spring Boot app on port 8082. The database password must stay in local environment configuration; never commit it.
+
+## Run the Angular app
+
+```powershell
+npm ci
+npm start
+```
+
+The Angular dev server proxies `/api/**` to `http://localhost:8082/**` and removes the `/api` prefix. Open <http://localhost:4200/>. Visit **Students**, open a detail, and submit a new valid record. Use `npm run build` and `npm test -- --watch=false` for local checks.
+
+## Implementation
+
+- `src/app/app.routes.ts` declares the four required routes.
+- `src/app/app.config.ts` provides the router and `HttpClient`.
+- `src/app/services/student-api.service.ts` wraps GET list/detail and POST calls.
+- `proxy.conf.json` maps same-origin `/api` requests to the Spring service.
+- Page components report loading, API errors, and empty results. Async results call `ChangeDetectorRef.markForCheck()` for Angular's zoneless change detection.
+
+## Verification
+
+- `npm run build`: passed.
+- `npm test -- --watch=false`: 6 files and 8 tests passed.
+- Live integration: list and detail returned MySQL data; POST created a temporary student through the proxy; GET returned it; DELETE removed it; the follow-up GET returned 404. The temporary row was removed.
+- Genuine running browser capture: [screenshots/angular-day-30-live.png](screenshots/angular-day-30-live.png).

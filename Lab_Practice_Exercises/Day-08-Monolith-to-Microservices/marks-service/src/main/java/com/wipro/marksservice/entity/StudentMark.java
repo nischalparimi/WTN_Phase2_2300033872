@@ -1,0 +1,3 @@
+package com.wipro.marksservice.entity;
+import jakarta.persistence.*;
+@Entity @Table(name="student_marks") public class StudentMark { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long markId; private Long studentId; private Long courseId; private int marks; public StudentMark(){} public StudentMark(Long studentId,Long courseId,int marks){this.studentId=studentId;this.courseId=courseId;this.marks=marks;} public Long getMarkId(){return markId;} public Long getStudentId(){return studentId;} public Long getCourseId(){return courseId;} public int getMarks(){return marks;} public void setMarkId(Long id){markId=id;} public void setStudentId(Long id){studentId=id;} public void setCourseId(Long id){courseId=id;} public void setMarks(int value){marks=value;} }

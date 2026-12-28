@@ -1,0 +1,10 @@
+.page-shell { width: min(100% - 2rem, 52rem); margin: 0 auto; padding: 4rem 0; }
+.eyebrow { margin: 0 0 1rem; color: #236b5b; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.welcome-card { padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #d5e4df; border-radius: 1rem; background: #fff; box-shadow: 0 1.25rem 3rem rgb(28 68 58 / 9%); }
+.welcome-card h1 { margin: 0 0 .6rem; color: #183b33; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.05; }
+.welcome-card > p { margin: 0 0 1.5rem; color: #52645e; }
+.student-details { display: grid; gap: .85rem; margin: 0; }
+.student-details div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-top: .85rem; border-top: 1px solid #e8efec; }
+.student-details dt { color: #52645e; font-weight: 600; }
+.student-details dd { margin: 0; color: #183b33; }
+@media (max-width: 32rem) { .page-shell { padding-top: 2rem; } .student-details div { grid-template-columns: 1fr; gap: .2rem; } }

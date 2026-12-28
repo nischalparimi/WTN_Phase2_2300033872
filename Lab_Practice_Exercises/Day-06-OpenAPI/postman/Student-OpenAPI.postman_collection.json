@@ -1,0 +1,11 @@
+﻿{
+  "info": { "name": "Student OpenAPI - Lab 06", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8086" }],
+  "item": [
+    { "name": "GET students", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+    { "name": "GET student 1", "request": { "method": "GET", "url": "{{baseUrl}}/students/1" } },
+    { "name": "POST student", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Meera Shah\",\"department\":\"Computer Science\",\"email\":\"meera@example.com\",\"marks\":91}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/students" } },
+    { "name": "PUT student 1", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Asha Updated\",\"department\":\"IT\",\"email\":\"asha@example.com\",\"marks\":90}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/students/1" } },
+    { "name": "DELETE student 2", "request": { "method": "DELETE", "url": "{{baseUrl}}/students/2" } }
+  ]
+}

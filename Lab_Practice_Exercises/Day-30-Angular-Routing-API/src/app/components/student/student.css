@@ -1,0 +1,11 @@
+﻿:host { display:block; margin-top:1rem; }
+.profile { background:white; border:1px solid #d5e4df; border-radius:1rem; padding:1.5rem; display:grid; gap:.65rem; }
+.profile-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:.5rem; }
+.eyebrow { text-transform:uppercase; letter-spacing:.1em; font-size:.75rem; color:#147b65; margin:0; }
+h2 { margin:.2rem 0; color:#183b33; }
+.badge { border-radius:2rem; background:#e5f5ef; color:#12604e; padding:.45rem .75rem; }
+label { font-size:.9rem; font-weight:650; }
+input { padding:.7rem; border:1px solid #becfc8; border-radius:.4rem; font:inherit; }
+.result { background:#f1f8f5; padding:.8rem; border-radius:.5rem; }
+.hidden { display:none; }
+button { justify-self:start; border:0; border-radius:.4rem; padding:.7rem 1rem; background:#146b57; color:white; font:inherit; cursor:pointer; }

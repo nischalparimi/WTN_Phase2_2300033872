@@ -1,0 +1,22 @@
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem max(1rem, calc((100% - 68rem) / 2)); background: #183b33; }
+.site-header > a { color: #d5f3e6; font-weight: 700; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+nav a { padding: .45rem .6rem; border-radius: .35rem; color: #e7f1ec; text-decoration: none; }
+nav a.active, nav a:hover { background: #2b5b4e; }
+main { width: min(100% - 2rem, 68rem); margin: 0 auto; padding: 3rem 0; }
+.panel { padding: clamp(1.3rem, 4vw, 2.2rem); border: 1px solid #d5e4df; border-radius: .85rem; background: #fff; }
+.eyebrow { margin: 0 0 .5rem; color: #236b5b; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+h1 { margin: 0 0 .6rem; color: #183b33; font-size: clamp(2rem, 5vw, 3rem); }
+.panel > p { color: #52645e; }
+.button-link { display: inline-block; margin-top: .4rem; padding: .6rem .85rem; border-radius: .4rem; background: #236b5b; color: white; text-decoration: none; }
+.student-nav { margin: 1rem 0; }
+.student-nav a { border: 1px solid #d5e4df; color: #236b5b; }
+.student-nav a.active { background: #236b5b; color: white; }
+.detail-card { margin-top: 1.2rem; padding: 1rem; border-radius: .6rem; background: #edf7f2; }
+.detail-card h2 { margin: 0 0 .8rem; }
+dl { display: grid; gap: .45rem; margin: 0; }
+dl div { display: grid; grid-template-columns: 7rem 1fr; gap: .5rem; }
+dt { color: #52645e; font-weight: 600; }
+dd { margin: 0; }
+.panel li { margin: .6rem 0; }
+.panel li a { color: #236b5b; }

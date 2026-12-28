@@ -1,0 +1,12 @@
+{
+  "info": { "name": "Student Monolith - Lab 07", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8087" }],
+  "item": [
+    { "name": "List departments", "request": { "method": "GET", "url": "{{baseUrl}}/departments" } },
+    { "name": "List courses", "request": { "method": "GET", "url": "{{baseUrl}}/courses" } },
+    { "name": "List students", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+    { "name": "Register student", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Meera Shah\",\"email\":\"meera@example.com\",\"departmentId\":1,\"courseIds\":[1,2]}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/students" } },
+    { "name": "Record student marks", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentId\":1,\"subject\":\"Java\",\"marks\":91}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/marks" } },
+    { "name": "List marks", "request": { "method": "GET", "url": "{{baseUrl}}/marks" } }
+  ]
+}

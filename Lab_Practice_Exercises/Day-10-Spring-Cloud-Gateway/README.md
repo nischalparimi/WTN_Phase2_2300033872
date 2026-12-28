@@ -1,0 +1,45 @@
+# Backend Lab 10: Spring Cloud Gateway
+
+## Objective
+
+Provide one API entry point for the Student, Course, and Marks services. Gateway routes use Eureka service IDs and Spring Cloud LoadBalancer, so the gateway does not contain fixed service hostnames.
+
+## Concepts
+
+- Spring Cloud Gateway with WebFlux.
+- Explicit path routes and `StripPrefix`.
+- `lb://` service IDs resolved through Eureka and Spring Cloud LoadBalancer.
+- Direct service calls compared with gateway calls.
+
+## Requirements and startup
+
+Use Java 21 or newer and Maven 3.9+. Start the Lab 09 Eureka server, then Student, Course, and Marks services using the commands in their Lab 08 README files. Start this gateway from this folder:
+
+```powershell
+mvn test
+mvn spring-boot:run
+```
+
+Default ports are Eureka 8761, services 8081/8082/8083, and Gateway 8080. If a local port is occupied, override only that app's port. On the verification workstation, port 8081 is used by an existing nginx listener and port 8080 is also occupied, so Student Service was started on 8091 and Gateway on 8084:
+
+```powershell
+mvn spring-boot:run "-Dspring-boot.run.arguments=--server.port=8084"
+```
+
+The configured routes remove the leading `/api` segment and forward the rest of the path:
+
+| Gateway path | Service ID | Forwarded path |
+| --- | --- | --- |
+| `/api/students/**` | `student-service` | `/students/**` |
+| `/api/courses/**` | `course-service` | `/courses/**` |
+| `/api/marks/**` | `marks-service` | `/marks/**` |
+
+## Test
+
+Run `mvn test` to check that all three discovery-based route definitions load. Import `postman/Gateway-Routes.postman_collection.json` and compare direct and gateway list calls. With the workstation overrides above, the direct Student URL is port 8091 and Gateway is port 8084; update the Postman collection variables if your ports differ. CRUD requests use the same base paths: `POST /api/students`, `GET/PUT/DELETE /api/students/{id}`, and corresponding `/api/courses` and `/api/marks` paths.
+
+Expected response: each direct and gateway list request returns HTTP 200 with the same JSON body. An unregistered service produces a gateway 503 because the `lb://` route cannot resolve a healthy instance.
+
+## Verification
+
+Verified on 28 Dec 2026 with Java 25.0.1 and Maven 3.9.9. The route-definition test passed (1 test, 0 failures). Live GET requests to the Student, Course, and Marks services returned HTTP 200 directly and through Gateway, and each direct body matched its gateway response. Through Gateway, all three services also passed POST 201, GET 200, PUT 200, DELETE 204, and missing-resource GET 404 checks. The port overrides above were required by existing local listeners. The official Spring Cloud Gateway documentation describes discovery routes using `lb://service-name` and requiring Spring Cloud LoadBalancer: [DiscoveryClient Route Definition Locator](https://docs.spring.io/spring-cloud-gateway/reference/4.2/spring-cloud-gateway/the-discoveryclient-route-definition-locator.html).

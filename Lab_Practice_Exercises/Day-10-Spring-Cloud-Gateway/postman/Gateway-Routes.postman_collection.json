@@ -1,0 +1,21 @@
+{
+  "info": {
+    "name": "Backend Lab 10 - Spring Cloud Gateway",
+    "description": "Compare direct service list endpoints with their discovery-based Gateway routes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "http://localhost:8084" },
+    { "key": "studentUrl", "value": "http://localhost:8091" },
+    { "key": "courseUrl", "value": "http://localhost:8082" },
+    { "key": "marksUrl", "value": "http://localhost:8083" }
+  ],
+  "item": [
+    { "name": "Students - direct", "request": { "method": "GET", "url": "{{studentUrl}}/students" } },
+    { "name": "Students - through Gateway", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/students" } },
+    { "name": "Courses - direct", "request": { "method": "GET", "url": "{{courseUrl}}/courses" } },
+    { "name": "Courses - through Gateway", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/courses" } },
+    { "name": "Marks - direct", "request": { "method": "GET", "url": "{{marksUrl}}/marks" } },
+    { "name": "Marks - through Gateway", "request": { "method": "GET", "url": "{{gatewayUrl}}/api/marks" } }
+  ]
+}

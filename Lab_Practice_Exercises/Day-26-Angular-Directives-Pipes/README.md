@@ -1,0 +1,35 @@
+﻿# Day 26: Angular Directives and Pipes
+
+## Objective
+
+Build a filterable student directory using Angular control flow, legacy structural directives, style/class directives, and common display pipes.
+
+## Requirements and dependencies
+
+Node.js 22.12+ (Node 22 line), npm 10+, and Angular 21 from the committed package lock. Run `npm ci` in this folder.
+
+## Concepts and implementation
+
+- `@if`, `@for`, and `@switch` handle list state and card/table view selection.
+- `*ngIf`, `*ngFor`, and `*ngSwitch` show the structural directive equivalents.
+- `ngClass` and `ngStyle` mark student status.
+- `uppercase`, `lowercase`, `date`, `currency`, and `number` pipes format fields.
+- A department select filters the student list; the view select switches between cards and a table.
+
+## Run and verify
+
+```powershell
+npm ci
+npm start
+```
+
+Open <http://localhost:4200/>. Select a department and switch the view. Verify the visible student count, formatted values, and empty state. Run `npm run build` and `npm test -- --watch=false` for compile and unit-test checks.
+
+## Files
+
+The implementation is in `src/app/components/student/`; `src/app/app.html` provides the page shell. `package.json`, `package-lock.json`, and `angular.json` define the Angular CLI workspace.
+
+## Screenshot
+
+`npm run build` succeeded; `npm test -- --watch=false` passed (7 tests). The app was run at localhost:4200 and the live output is captured in [screenshots/angular-day-26.png](screenshots/angular-day-26.png).
+

@@ -1,0 +1,3 @@
+package com.wipro.courseservice.entity;
+import jakarta.persistence.*;
+@Entity @Table(name="courses") public class Course { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long courseId; private String courseName; private int credits; public Course(){} public Course(String name,int credits){courseName=name;this.credits=credits;} public Long getCourseId(){return courseId;} public String getCourseName(){return courseName;} public int getCredits(){return credits;} public void setCourseId(Long id){courseId=id;} public void setCourseName(String value){courseName=value;} public void setCredits(int value){credits=value;} }
