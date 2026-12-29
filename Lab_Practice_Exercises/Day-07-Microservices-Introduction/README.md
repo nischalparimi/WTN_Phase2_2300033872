@@ -66,14 +66,48 @@ The app listens at `http://localhost:8087`. Import `postman/Student-Monolith.pos
 ## Expected output
 Departments and courses return seeded records. Creating a student with department ID 1 and course IDs 1 and 2 returns 201. The Marks module can then record marks for that student in the same application.
 
-## Verification
-Automated and live test results will be recorded after execution. No screenshots are claimed before a real run.
+## Verification Scope
+Recorded Maven tests and live API results are listed in Verification.
 ## Verification
 Verified on 28 Dec 2026 with Maven 3.9.9 and Java 25.0.1 (compiled with `--release 21`).
 
 - `mvn test`: **BUILD SUCCESS** — 3 module integration tests, 0 failures.
 - Live GET requests returned the seeded departments and courses. Registering a student returned 201; the Marks module then recorded a mark for that student with 201.
-- Screenshots remain pending genuine Postman captures. None have been fabricated.
+- A genuine live API screenshot is linked in Screenshots.
 
 
-Genuine monolith student API screenshot: [screenshots/day-07-monolith-students.png](screenshots/day-07-monolith-students.png).
+Genuine monolith student API screenshot: screenshots/day-07-monolith-students.png.
+
+## Problem Statement
+
+Student, course, and marks responsibilities need to be modeled as modules in a single application before service separation.
+
+## Technologies Used
+
+Java 21 target; Spring Boot; Spring Web; Maven; JUnit/MockMvc.
+
+## Implementation Details
+
+The monolith groups the student, course, and marks responsibilities and documents their module dependencies and comparison with separate services.
+
+## Project Structure
+
+- pom.xml
+- src/main/java/
+- src/main/resources/
+- src/test/java/
+- postman/
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Requirements and run](#requirements-and-run). They retain the complete commands, configuration, and port notes.
+
+## Screenshots
+
+[day-07-monolith-students.png](screenshots/day-07-monolith-students.png)
+
+## Learning Outcomes
+
+- Identify service boundaries
+- compare a modular monolith with independently deployed services
+- trace module dependencies.

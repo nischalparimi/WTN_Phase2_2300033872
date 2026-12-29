@@ -24,3 +24,45 @@ The controlled form shows validation messages and renders a submitted student su
 ## Verification
 
 Independent Vite 8.4.6 React project. `npm run build` and `npm run lint` both passed. A genuine screenshot of both forms is in `screenshots/react-lab-05.png`.
+
+## Problem Statement
+
+Form fields need controlled values, validation, and clear feedback before submission.
+
+## Technologies Used
+
+JavaScript; React; Vite; Node.js; npm; Oxlint.
+
+## Implementation Details
+
+- Controlled inputs backed by `useState`.
+- Uncontrolled inputs read with `useRef` and `FormData`.
+- Required fields, email validation, roll-number pattern, department, and gender.
+- Field-level validation messages and submitted student details.
+
+## Project Structure
+
+- .gitignore
+- .oxlintrc.json
+- index.html
+- package.json
+- package-lock.json
+- public/
+- src/
+- src/assets/
+- vite.config.js
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Requirements and run](#requirements-and-run). They retain the complete commands, configuration, and port notes.
+
+## Screenshots
+
+[react-lab-05.png](screenshots/react-lab-05.png)
+
+## Learning Outcomes
+
+- Controlled inputs backed by `useState`.
+- Uncontrolled inputs read with `useRef` and `FormData`.
+- Required fields, email validation, roll-number pattern, department, and gender.
+- Field-level validation messages and submitted student details.

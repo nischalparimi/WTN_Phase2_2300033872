@@ -65,4 +65,53 @@ Import `postman/Student-Events.postman_collection.json` for the same producer an
 Verified on 28 Dec 2026 with Java 25.0.1, Maven 3.9.9, and Apache Kafka Docker image 4.1.2. Student producer and Marks listener tests passed (1 test each). Live POST returned HTTP 202; the event appeared at the Marks consumer endpoint with the expected student ID, name, email, and department. Kafka listed the `student-events` topic. Apache documents the JVM Docker image and default local broker port in its [Kafka Docker guide](https://kafka.apache.org/41/getting-started/docker/); Spring Boot's Kafka JSON serializer and deserializer settings are covered in its [Kafka reference](https://docs.spring.io/spring-boot/3.5/reference/messaging/kafka.html).
 
 
-Live consumer output after publishing a test event: [screenshots/day-12-consumer-events.png](screenshots/day-12-consumer-events.png). The Kafka student-events topic was listed from the broker.
+Live consumer output after publishing a test event: screenshots/day-12-consumer-events.png. The Kafka student-events topic was listed from the broker.
+
+## Problem Statement
+
+A student registration must be published as an event that a separate service can consume asynchronously.
+
+## Technologies Used
+
+Java 21 target; Spring Boot; Spring Kafka; Apache Kafka; Docker Compose; Maven.
+
+## Implementation Details
+
+- Single-node Apache Kafka in KRaft mode.
+- Topic creation with one partition and one replica for local practice.
+- Spring Kafka producer with JSON serialization and student ID keys.
+- Consumer group `marks-service`, JSON deserialization, and event handling.
+- HTTP producer API and consumer inspection API.
+
+## Project Structure
+
+- compose.yaml
+- marks-service/
+- marks-service/pom.xml
+- marks-service/src/main/
+- marks-service/src/test/
+- postman/
+- student-service/
+- student-service/pom.xml
+- student-service/src/main/
+- student-service/src/test/
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Requirements and startup](#requirements-and-startup), [Publish and inspect an event](#publish-and-inspect-an-event). They retain the complete commands, configuration, and port notes.
+
+## Expected Output
+
+A published student registration event is received by the marks-service consumer with its documented fields.
+
+## Screenshots
+
+[day-12-consumer-events.png](screenshots/day-12-consumer-events.png)
+
+## Learning Outcomes
+
+- Single-node Apache Kafka in KRaft mode.
+- Topic creation with one partition and one replica for local practice.
+- Spring Kafka producer with JSON serialization and student ID keys.
+- Consumer group `marks-service`, JSON deserialization, and event handling.
+- HTTP producer API and consumer inspection API.

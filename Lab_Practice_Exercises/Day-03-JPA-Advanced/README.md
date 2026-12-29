@@ -41,7 +41,7 @@ The app listens at `http://localhost:8083`. Import `postman/Advanced-JPA.postman
 After a POST, run `sql/verify-students.sql` to inspect department, address, and student-course joins.
 
 ## Verification status
-Source and test cases are prepared. Build/test and MySQL execution results will be recorded after Maven runs. No screenshots are claimed before an actual API and database run.
+Maven tests and MySQL-backed API checks are recorded in Verification. The live API screenshot is linked in Screenshots.
 ## Verification
 Verified on 28 Dec 2026 with Maven 3.9.9, MySQL 8.4.13, and Java 25.0.1 (compiled with `--release 21`).
 
@@ -49,4 +49,43 @@ Verified on 28 Dec 2026 with Maven 3.9.9, MySQL 8.4.13, and Java 25.0.1 (compile
 - Live API: POST with address/department/courses returned 201; paginated list returned 200 with correct metadata; sorted list and JPQL high-scorer query returned 200.
 - A direct MySQL join returned `Devika Rao | Computer Science | Mysuru | 2` for the saved student and courses.
 - A live serialization error found during the first API check was fixed by eagerly loading the Student-to-Department association; all live checks passed after the fix.
-- A live paginated JPA response with joined department, address, and course data is captured in [screenshots/day-03-advanced-jpa.png](screenshots/day-03-advanced-jpa.png).
+- A live paginated JPA response with joined department, address, and course data is captured in screenshots/day-03-advanced-jpa.png.
+
+## Problem Statement
+
+The student model needs related entities and query behavior for pagination, sorting, and JPQL/repository lookups.
+
+## Technologies Used
+
+Java 21 target; Spring Boot; Spring Data JPA; MySQL; Maven; H2 for tests.
+
+## Implementation Details
+
+Student relationships, pagination, sorting, and repository queries are demonstrated by the entities, repositories, and API examples in this project.
+
+## Project Structure
+
+- pom.xml
+- src/main/java/
+- src/main/resources/
+- src/test/java/
+- postman/
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Run](#run). They retain the complete commands, configuration, and port notes.
+
+## Expected Output
+
+The documented API examples return related student data and paged or sorted results with pagination metadata.
+
+## Screenshots
+
+[day-03-advanced-jpa.png](screenshots/day-03-advanced-jpa.png)
+
+## Learning Outcomes
+
+- Model entity relationships
+- choose fetch behavior carefully
+- apply pagination and sorting
+- write repository queries.

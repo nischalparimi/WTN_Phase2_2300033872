@@ -29,14 +29,52 @@ The in-memory API listens at `http://localhost:8084`. Import `postman/Student-Va
 
 All errors use an `ApiError` response containing timestamp, status, error, message, and request path.
 
-## Verification
-Automated service and MockMvc test files are included. Build/test results and live API checks will be recorded after execution. No screenshots are claimed before a real run.
+## Verification Scope
+Automated service and MockMvc tests are included; recorded Maven and live API results follow.
 ## Verification
 Verified on 28 Dec 2026 with Maven 3.9.9 and Java 25.0.1 (compiled with `--release 21`).
 
 - `mvn test`: **BUILD SUCCESS** — 10 service and MockMvc tests, 0 failures.
 - Live HTTP checks: list 200; missing student 404; valid create 201; duplicate email 409; invalid marks 400; blank name/malformed email 400.
-- Screenshots remain pending genuine Postman captures. None have been fabricated.
+- A genuine live API screenshot is linked in Screenshots.
 
 
-Genuine live API response: [screenshots/day-04-validation-api.png](screenshots/day-04-validation-api.png).
+Genuine live API response: screenshots/day-04-validation-api.png.
+
+## Problem Statement
+
+Invalid student requests and missing records should produce consistent HTTP errors with validation details.
+
+## Technologies Used
+
+Java 21 target; Spring Boot; Spring Web; Bean Validation; Maven; JUnit; MockMvc.
+
+## Implementation Details
+
+Validation constraints and centralized exception handling map invalid input and domain errors to the responses documented in Validation and expected errors.
+
+## Project Structure
+
+- pom.xml
+- src/main/java/
+- src/main/resources/
+- src/test/java/
+- postman/
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Run and test](#run-and-test). They retain the complete commands, configuration, and port notes.
+
+## Expected Output
+
+Valid requests follow the controller contract; invalid fields and missing records produce the documented error responses.
+
+## Screenshots
+
+[day-04-validation-api.png](screenshots/day-04-validation-api.png)
+
+## Learning Outcomes
+
+- Apply bean validation
+- map exceptions to HTTP status codes
+- test success and error paths with MockMvc.

@@ -1,4 +1,4 @@
-﻿# Day 26: Angular Directives and Pipes
+# Day 26: Angular Directives and Pipes
 
 ## Objective
 
@@ -31,5 +31,48 @@ The implementation is in `src/app/components/student/`; `src/app/app.html` provi
 
 ## Screenshot
 
-`npm run build` succeeded; `npm test -- --watch=false` passed (7 tests). The app was run at localhost:4200 and the live output is captured in [screenshots/angular-day-26.png](screenshots/angular-day-26.png).
+`npm run build` succeeded; `npm test -- --watch=false` passed (7 tests). The app was run at localhost:4200 and the live output is captured in screenshots/angular-day-26.png.
 
+## Problem Statement
+
+The Angular view needs directives for view behavior and pipes for value presentation.
+
+## Technologies Used
+
+TypeScript; Angular; Angular CLI; Node.js; npm; configured Angular test runner.
+
+## Implementation Details
+
+Build a filterable student directory using Angular control flow, legacy structural directives, style/class directives, and common display pipes.
+
+## Project Structure
+
+- .editorconfig
+- .gitignore
+- .prettierrc
+- .vscode/
+- angular.json
+- package.json
+- package-lock.json
+- public/
+- src/
+- src/app/
+- tsconfig.app.json
+- tsconfig.json
+- tsconfig.spec.json
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Run and verify](#run-and-verify). They retain the complete commands, configuration, and port notes.
+
+## Expected Output
+
+The page renders directive-controlled content and the values formatted by the pipes.
+
+## Screenshots
+
+[angular-day-26.png](screenshots/angular-day-26.png)
+
+## Learning Outcomes
+
+After completing this lab, the learner can explain and apply the behavior described by the objective and implementation sections.

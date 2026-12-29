@@ -35,4 +35,43 @@ Run `npm run build` for strict TypeScript type checking, then `npm start` to exe
 
 ## Verification evidence
 
-`npm run build` and `npm start` completed successfully. The terminal output is saved in `screenshots/day-23-build-and-run.txt`, with a browser capture at [day-23-build-and-run.png](screenshots/day-23-build-and-run.png).
+`npm run build` and `npm start` completed successfully. The terminal output is saved in `screenshots/day-23-build-and-run.txt`, with a browser capture at day-23-build-and-run.png.
+
+## Problem Statement
+
+A student example needs typed contracts and classes to demonstrate TypeScript fundamentals in an executable program.
+
+## Technologies Used
+
+TypeScript; Node.js; npm; TypeScript compiler.
+
+## Implementation Details
+
+- `Learner` interface describes a student's public shape.
+- `Student` implements the interface and computes a Pass/Fail result.
+- `ScholarshipStudent` extends Student and overrides `describe`.
+- A typed array stores Student objects.
+- A function calculates the average; a loop and condition report high scorers.
+
+## Project Structure
+
+- package.json
+- package-lock.json
+- src/
+- tsconfig.json
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Install, build, and run](#install-build-and-run). They retain the complete commands, configuration, and port notes.
+
+## Screenshots
+
+[day-23-build-and-run.png](screenshots/day-23-build-and-run.png)
+
+## Learning Outcomes
+
+
+- Use interfaces to define object contracts.
+- Implement and extend classes, including a method override.
+- Type arrays and functions and calculate an aggregate from typed records.
+- Compile TypeScript before running the generated JavaScript.

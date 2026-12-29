@@ -74,7 +74,7 @@ Postman collections are kept under each relevant `postman/` folder. SQL setup an
 
 | Day | Exercise | Status |
 |---:|---|---|
-| 01 | Spring REST | Tests/API checks passed; live browser screenshot captured |
+| 01 | Spring REST | Recorded Surefire report: 9 tests passed; live API checks and screenshot captured |
 | 02 | Spring Data JPA | Repository tests/MySQL verification passed; live API screenshot captured |
 | 03 | JPA Advanced | Tests and MySQL-backed API passed; live screenshot captured |
 | 04 | Exception Handling | Validation/error tests passed; live API screenshot captured |
@@ -115,4 +115,4 @@ The local folder remains `WTN-FullStack-Lab-Exercises`; its Git branch is `main`
 
 ## Capstone phase
 
-`Capstone_Project/README.md` reserves the future location. No capstone application source is part of this lab phase. Development there requires the student's explicit confirmation after all 32 lab exercises are complete.
+`Capstone_Project/README.md` reserves the future location. Capstone status: **Pending** until the student explicitly authorizes Phase 2 after all 32 labs are complete. No capstone application source is part of this lab phase.

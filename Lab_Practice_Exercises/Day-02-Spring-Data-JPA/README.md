@@ -58,7 +58,46 @@ Repository tests use an in-memory H2 database in MySQL compatibility mode. The M
 ## Verification
 Verified on 28 Dec 2026 with Maven 3.9.9, Spring Boot 3.5.6, MySQL 8.4.13, and the installed Java 25.0.1 runtime (source compiled with `--release 21`).
 
-- `mvn test`: **BUILD SUCCESS** Ã¢â‚¬â€ 4 repository tests, 0 failures.
+- Recorded Maven result: BUILD SUCCESS, 4 repository tests, 0 failures.
 - Live database checks: GET list 200; POST 201 (generated ID 1); GET by ID 200; department, exact-name, and marks filters returned the created row.
 - A direct query in MySQL returned `1 | Nila Sen | Computer Science | nila.sen@example.com | 93`.
-- A genuine live API response backed by MySQL is captured in [screenshots/day-02-mysql-students-api.png](screenshots/day-02-mysql-students-api.png).
+- A genuine live API response backed by MySQL is captured in screenshots/day-02-mysql-students-api.png.
+
+## Problem Statement
+
+Student records must survive application restarts and support the repository lookup and filter operations in the lab.
+
+## Technologies Used
+
+Java 21 target; Spring Boot; Spring Data JPA; MySQL; Maven; H2 test database.
+
+## Implementation Details
+
+JPA entities, generated IDs, `JpaRepository`, persistence operations, derived query methods, datasource configuration, environment variables, and H2-backed repository tests.
+
+## Project Structure
+
+- .env
+- .env.example
+- compose.yaml
+- pom.xml
+- postman/
+- sql/
+- src/
+- src/main/
+- src/test/
+- src/main/java/
+- src/main/resources/
+- src/test/java/
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Start MySQL with Docker](#start-mysql-with-docker), [Run and test](#run-and-test). They retain the complete commands, configuration, and port notes.
+
+## Screenshots
+
+[day-02-mysql-students-api.png](screenshots/day-02-mysql-students-api.png)
+
+## Learning Outcomes
+
+JPA entities, generated IDs, `JpaRepository`, persistence operations, derived query methods, datasource configuration, environment variables, and H2-backed repository tests.

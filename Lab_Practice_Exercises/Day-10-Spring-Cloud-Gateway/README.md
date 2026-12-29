@@ -45,4 +45,49 @@ Expected response: each direct and gateway list request returns HTTP 200 with th
 Verified on 28 Dec 2026 with Java 25.0.1 and Maven 3.9.9. The route-definition test passed (1 test, 0 failures). Live GET requests to the Student, Course, and Marks services returned HTTP 200 directly and through Gateway, and each direct body matched its gateway response. Through Gateway, all three services also passed POST 201, GET 200, PUT 200, DELETE 204, and missing-resource GET 404 checks. The port overrides above were required by existing local listeners. The official Spring Cloud Gateway documentation describes discovery routes using `lb://service-name` and requiring Spring Cloud LoadBalancer: [DiscoveryClient Route Definition Locator](https://docs.spring.io/spring-cloud-gateway/reference/4.2/spring-cloud-gateway/the-discoveryclient-route-definition-locator.html).
 
 
-Live Gateway student route response: [screenshots/day-10-gateway-students.png](screenshots/day-10-gateway-students.png).
+Live Gateway student route response: screenshots/day-10-gateway-students.png.
+
+## Problem Statement
+
+Clients need a single gateway entry point that routes requests to the registered student, course, and marks services.
+
+## Technologies Used
+
+Java 21 target; Spring Boot; Spring Cloud Gateway; Eureka; Maven.
+
+## Implementation Details
+
+- Spring Cloud Gateway with WebFlux.
+- Explicit path routes and `StripPrefix`.
+- `lb://` service IDs resolved through Eureka and Spring Cloud LoadBalancer.
+- Direct service calls compared with gateway calls.
+
+## Project Structure
+
+- pom.xml
+- postman/
+- src/
+- src/main/
+- src/test/
+- src/main/java/
+- src/main/resources/
+- src/test/java/
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Requirements and startup](#requirements-and-startup). They retain the complete commands, configuration, and port notes.
+
+## Expected Output
+
+The gateway returns the same student, course, and marks responses as direct requests to those services.
+
+## Screenshots
+
+[day-10-gateway-students.png](screenshots/day-10-gateway-students.png)
+
+## Learning Outcomes
+
+- Spring Cloud Gateway with WebFlux.
+- Explicit path routes and `StripPrefix`.
+- `lb://` service IDs resolved through Eureka and Spring Cloud LoadBalancer.
+- Direct service calls compared with gateway calls.

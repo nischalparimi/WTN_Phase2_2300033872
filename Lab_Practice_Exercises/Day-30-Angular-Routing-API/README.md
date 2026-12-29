@@ -1,4 +1,4 @@
-﻿# Day 30: Angular Routing and REST API Integration
+# Day 30: Angular Routing and REST API Integration
 
 ## Objective
 
@@ -41,4 +41,58 @@ The Angular dev server proxies `/api/**` to `http://localhost:8082/**` and remov
 - `npm run build`: passed.
 - `npm test -- --watch=false`: 6 files and 8 tests passed.
 - Live integration: list and detail returned MySQL data; POST created a temporary student through the proxy; GET returned it; DELETE removed it; the follow-up GET returned 404. The temporary row was removed.
-- Genuine running browser capture: [screenshots/angular-day-30-live.png](screenshots/angular-day-30-live.png).
+- Genuine running browser capture: screenshots/angular-day-30-live.png.
+
+## Problem Statement
+
+Student list and detail views need Angular routing and data from the Spring REST API.
+
+## Technologies Used
+
+TypeScript; Angular; Angular CLI; Node.js; npm; configured Angular test runner. Spring Boot REST API and Angular HttpClient/proxy.
+
+## Implementation Details
+
+- `src/app/app.routes.ts` declares the four required routes.
+- `src/app/app.config.ts` provides the router and `HttpClient`.
+- `src/app/services/student-api.service.ts` wraps GET list/detail and POST calls.
+- `proxy.conf.json` maps same-origin `/api` requests to the Spring service.
+- Page components report loading, API errors, and empty results. Async results call `ChangeDetectorRef.markForCheck()` for Angular's zoneless change detection.
+
+## Project Structure
+
+- .editorconfig
+- .gitignore
+- .prettierrc
+- .vscode/
+- angular.json
+- package.json
+- package-lock.json
+- proxy.conf.json
+- public/
+- src/
+- src/app/
+- tsconfig.app.json
+- tsconfig.json
+- tsconfig.spec.json
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Start the backend](#start-the-backend), [Run the Angular app](#run-the-angular-app). They retain the complete commands, configuration, and port notes.
+
+## Expected Output
+
+The list and detail routes display API-backed student records through the configured proxy.
+
+## Screenshots
+
+[angular-day-30-live.png](screenshots/angular-day-30-live.png)
+[angular-day-30-students.png](screenshots/angular-day-30-students.png)
+
+## Learning Outcomes
+
+- `src/app/app.routes.ts` declares the four required routes.
+- `src/app/app.config.ts` provides the router and `HttpClient`.
+- `src/app/services/student-api.service.ts` wraps GET list/detail and POST calls.
+- `proxy.conf.json` maps same-origin `/api` requests to the Spring service.
+- Page components report loading, API errors, and empty results. Async results call `ChangeDetectorRef.markForCheck()` for Angular's zoneless change detection.

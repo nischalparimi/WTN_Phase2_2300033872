@@ -1,4 +1,4 @@
-﻿# Components and Data Binding (Lab 03)
+# Components and Data Binding (Lab 03)
 
 ## Objective
 
@@ -34,5 +34,48 @@ npm run build
 npm test -- --watch=false
 ```
 
-The live app was captured at [screenshots/angular-day-25.png](screenshots/angular-day-25.png).
+The live app was captured at screenshots/angular-day-25.png.
 
+## Problem Statement
+
+The Angular page needs component boundaries and bindings that display data and respond to events.
+
+## Technologies Used
+
+TypeScript; Angular; Angular CLI; Node.js; npm; configured Angular test runner.
+
+## Implementation Details
+
+Standalone Angular components, component composition, `[(ngModel)]`, `[class.hidden]`, `(click)`, and `FormsModule`.
+
+## Project Structure
+
+- .editorconfig
+- .gitignore
+- .prettierrc
+- .vscode/
+- angular.json
+- package.json
+- package-lock.json
+- public/
+- src/
+- src/app/
+- tsconfig.app.json
+- tsconfig.json
+- tsconfig.spec.json
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Run](#run). They retain the complete commands, configuration, and port notes.
+
+## Expected Output
+
+The page renders the Angular component data and binding interactions.
+
+## Screenshots
+
+[angular-day-25.png](screenshots/angular-day-25.png)
+
+## Learning Outcomes
+
+Standalone Angular components, component composition, `[(ngModel)]`, `[class.hidden]`, `(click)`, and `FormsModule`.

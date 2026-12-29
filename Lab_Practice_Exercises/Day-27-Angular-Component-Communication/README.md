@@ -1,4 +1,4 @@
-﻿# Day 27: Angular Component Communication
+# Day 27: Angular Component Communication
 
 ## Objective
 
@@ -25,5 +25,52 @@ Open <http://localhost:4200/> and click a card's **View profile** button. The se
 
 ## Screenshot
 
-`npm run build` succeeded and all 7 tests passed. A running browser capture is saved in [screenshots/angular-day-27.png](screenshots/angular-day-27.png).
+`npm run build` succeeded and all 7 tests passed. A running browser capture is saved in screenshots/angular-day-27.png.
 
+## Problem Statement
+
+A parent and child component need explicit input data flow and output events.
+
+## Technologies Used
+
+TypeScript; Angular; Angular CLI; Node.js; npm; configured Angular test runner.
+
+## Implementation Details
+
+- `src/app/components/student/student.ts` is the parent and owns the student data and selected student state.
+- `src/app/components/student-card/student-card.ts` defines the reusable child card and its required `student` input and `selected` output.
+- The parent template renders three cards and handles the emitted selected student.
+
+## Project Structure
+
+- .editorconfig
+- .gitignore
+- .prettierrc
+- .vscode/
+- angular.json
+- package.json
+- package-lock.json
+- public/
+- src/
+- src/app/
+- tsconfig.app.json
+- tsconfig.json
+- tsconfig.spec.json
+
+## Steps to Execute
+
+Use the existing run/setup sections in this order: [Run and test](#run-and-test). They retain the complete commands, configuration, and port notes.
+
+## Expected Output
+
+The parent and child views show the configured input values and emitted event result.
+
+## Screenshots
+
+[angular-day-27.png](screenshots/angular-day-27.png)
+
+## Learning Outcomes
+
+- `src/app/components/student/student.ts` is the parent and owns the student data and selected student state.
+- `src/app/components/student-card/student-card.ts` defines the reusable child card and its required `student` input and `selected` output.
+- The parent template renders three cards and handles the emitted selected student.
