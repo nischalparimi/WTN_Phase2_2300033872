@@ -35,3 +35,6 @@ Verified on 28 Dec 2026 with Maven 3.9.9, Spring Boot 3.5.6, springdoc 2.10.3, a
 - Live Swagger UI `/swagger-ui/index.html` returned 200 and `/v3/api-docs` returned 200 with GET, POST, PUT, and DELETE paths.
 - Live CRUD requests returned GET 200, POST 201, PUT 200, and DELETE 204.
 - Screenshots remain pending a genuine browser capture. None have been fabricated.
+
+
+Live Swagger UI: [screenshots/day-06-swagger-ui-final.png](screenshots/day-06-swagger-ui-final.png).

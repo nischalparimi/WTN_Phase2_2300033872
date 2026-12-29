@@ -63,3 +63,6 @@ Import `postman/Student-Events.postman_collection.json` for the same producer an
 ## Verification
 
 Verified on 28 Dec 2026 with Java 25.0.1, Maven 3.9.9, and Apache Kafka Docker image 4.1.2. Student producer and Marks listener tests passed (1 test each). Live POST returned HTTP 202; the event appeared at the Marks consumer endpoint with the expected student ID, name, email, and department. Kafka listed the `student-events` topic. Apache documents the JVM Docker image and default local broker port in its [Kafka Docker guide](https://kafka.apache.org/41/getting-started/docker/); Spring Boot's Kafka JSON serializer and deserializer settings are covered in its [Kafka reference](https://docs.spring.io/spring-boot/3.5/reference/messaging/kafka.html).
+
+
+Live consumer output after publishing a test event: [screenshots/day-12-consumer-events.png](screenshots/day-12-consumer-events.png). The Kafka student-events topic was listed from the broker.

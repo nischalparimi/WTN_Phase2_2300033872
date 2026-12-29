@@ -58,7 +58,7 @@ Repository tests use an in-memory H2 database in MySQL compatibility mode. The M
 ## Verification
 Verified on 28 Dec 2026 with Maven 3.9.9, Spring Boot 3.5.6, MySQL 8.4.13, and the installed Java 25.0.1 runtime (source compiled with `--release 21`).
 
-- `mvn test`: **BUILD SUCCESS** â€” 4 repository tests, 0 failures.
+- `mvn test`: **BUILD SUCCESS** Ã¢â‚¬â€ 4 repository tests, 0 failures.
 - Live database checks: GET list 200; POST 201 (generated ID 1); GET by ID 200; department, exact-name, and marks filters returned the created row.
 - A direct query in MySQL returned `1 | Nila Sen | Computer Science | nila.sen@example.com | 93`.
-- Screenshots are pending genuine Postman and MySQL Workbench captures. None have been fabricated.
+- A genuine live API response backed by MySQL is captured in [screenshots/day-02-mysql-students-api.png](screenshots/day-02-mysql-students-api.png).

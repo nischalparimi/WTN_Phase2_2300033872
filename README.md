@@ -1,4 +1,4 @@
-﻿# Wipro TalentNext Phase 2: Full Stack Lab Practice
+# Wipro TalentNext Phase 2: Full Stack Lab Practice
 
 **Student:** Parimi Nischal  
 **Roll number:** 2300033872  
@@ -50,7 +50,7 @@ WTN_Phase2_2300033872/
 └── Capstone_Project/  (reserved for the future phase)
 ```
 
-Each Day folder has its own README. Genuine browser screenshots are present for React Days 14–22 and Angular Days 24–32. Backend Days 01–13 and TypeScript Day 23 still need screenshot files; the source, tests, and live checks are documented, and the evidence gap is listed in the progress table. Database, API, and architecture exercises keep their SQL, Postman collections, and diagrams beside the related source.
+Each Day folder has its own README. Genuine captured evidence is present across all 32 labs: live browser/API screenshots for Backend Days 01–12, React Days 14–22, and Angular Days 24–32, plus Maven test output for Backend Day 13 and build/runtime output for TypeScript Day 23. Database, API, and architecture exercises keep their SQL, Postman collections, and diagrams beside the related source.
 
 ## Technologies
 
@@ -74,19 +74,19 @@ Postman collections are kept under each relevant `postman/` folder. SQL setup an
 
 | Day | Exercise | Status |
 |---:|---|---|
-| 01 | Spring REST | Implementation/tests/API checked; screenshot pending |
-| 02 | Spring Data JPA | Repository tests and MySQL verification passed; screenshot pending |
-| 03 | JPA Advanced | Implemented and tested; screenshot pending |
-| 04 | Exception Handling | Implemented and tested; screenshot pending |
-| 05 | Spring Testing | Implemented and tested; screenshot pending |
-| 06 | OpenAPI | Implemented and tested; screenshot pending |
-| 07 | Microservices Introduction | Implemented and tested; screenshot pending |
-| 08 | Monolith to Microservices | Implemented and live API checked; screenshot pending |
-| 09 | Eureka Discovery | Registry and service communication verified; screenshot pending |
-| 10 | Spring Cloud Gateway | Route tests and live CRUD checks passed; screenshot pending |
-| 11 | Resilience4J | Circuit states verified live; screenshot pending |
-| 12 | Apache Kafka | Producer/topic/consumer verified live; screenshot pending |
-| 13 | GenAI Backend | Tests and generated SQL verified; screenshot pending |
+| 01 | Spring REST | Tests/API checks passed; live browser screenshot captured |
+| 02 | Spring Data JPA | Repository tests/MySQL verification passed; live API screenshot captured |
+| 03 | JPA Advanced | Tests and MySQL-backed API passed; live screenshot captured |
+| 04 | Exception Handling | Validation/error tests passed; live API screenshot captured |
+| 05 | Spring Testing | JUnit/Mockito tests passed; live API screenshot captured |
+| 06 | OpenAPI | OpenAPI tests passed; live Swagger UI screenshot captured |
+| 07 | Microservices Introduction | Monolith tests passed; live student module screenshot captured |
+| 08 | Monolith to Microservices | Three services tested/live checked; all three live API screenshots captured |
+| 09 | Eureka Discovery | Three service IDs registered UP; live Eureka dashboard screenshot captured |
+| 10 | Spring Cloud Gateway | Route tests/live CRUD passed; live discovery route screenshot captured |
+| 11 | Resilience4J | Circuit states and fallback verified live; OPEN/CLOSED screenshots captured |
+| 12 | Apache Kafka | Producer/topic/consumer verified live; consumer screenshot captured |
+| 13 | GenAI Backend | Tests and generated SQL verified; Maven output screenshot captured |
 | 14 | React Introduction | Implemented and verified |
 | 15 | React Components | Implemented and verified |
 | 16 | React Props and State | Implemented and verified |
@@ -96,7 +96,7 @@ Postman collections are kept under each relevant `postman/` folder. SQL setup an
 | 20 | Context API and Router | Implemented and verified |
 | 21 | Routing and Node.js | Implemented and verified |
 | 22 | React Backend Integration | Implemented; Spring API integration verified |
-| 23 | TypeScript Fundamentals | Implemented and build verified; screenshot pending |
+| 23 | TypeScript Fundamentals | Build and runtime verified; output screenshot captured |
 | 24 | Angular CLI | Implemented; build, tests, and browser output verified |
 | 25 | Angular Components and Binding | Implemented; build and 7 tests passed; browser screenshot captured |
 | 26 | Angular Directives and Pipes | Implemented; build and 7 tests passed; browser screenshot captured |
@@ -116,10 +116,3 @@ The local folder remains `WTN-FullStack-Lab-Exercises`; its Git branch is `main`
 ## Capstone phase
 
 `Capstone_Project/README.md` reserves the future location. No capstone application source is part of this lab phase. Development there requires the student's explicit confirmation after all 32 lab exercises are complete.
-
-
-
-
-
-
-

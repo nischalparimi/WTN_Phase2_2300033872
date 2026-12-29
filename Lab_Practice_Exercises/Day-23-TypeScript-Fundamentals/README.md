@@ -32,3 +32,7 @@ The program describes three students, marks students with 80 or more as high sco
 ## Verification
 
 Run `npm run build` for strict TypeScript type checking, then `npm start` to execute the compiled JavaScript. Keep the generated terminal output with your lab notes; no terminal image is claimed as a screenshot.
+
+## Verification evidence
+
+`npm run build` and `npm start` completed successfully. The terminal output is saved in `screenshots/day-23-build-and-run.txt`, with a browser capture at [day-23-build-and-run.png](screenshots/day-23-build-and-run.png).

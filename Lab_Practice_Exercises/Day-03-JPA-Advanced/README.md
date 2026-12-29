@@ -49,4 +49,4 @@ Verified on 28 Dec 2026 with Maven 3.9.9, MySQL 8.4.13, and Java 25.0.1 (compile
 - Live API: POST with address/department/courses returned 201; paginated list returned 200 with correct metadata; sorted list and JPQL high-scorer query returned 200.
 - A direct MySQL join returned `Devika Rao | Computer Science | Mysuru | 2` for the saved student and courses.
 - A live serialization error found during the first API check was fixed by eagerly loading the Student-to-Department association; all live checks passed after the fix.
-- Screenshots remain pending genuine Postman and MySQL Workbench captures. None have been fabricated.
+- A live paginated JPA response with joined department, address, and course data is captured in [screenshots/day-03-advanced-jpa.png](screenshots/day-03-advanced-jpa.png).

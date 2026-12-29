@@ -58,7 +58,7 @@ Verified on 28 Dec 2026 using Maven 3.9.9 and Spring Boot 3.5.6. The project com
 
 - `mvn test`: **BUILD SUCCESS** — 8 tests, 0 failures, 0 errors.
 - Live HTTP checks were run on port 8081 because port 8080 was already occupied: GET list 200; GET existing student 200; GET missing student 404; POST 201; PUT 200; DELETE 204; invalid POST 400.
-- No screenshots are included yet. Capture genuine Postman screenshots of GET list, successful POST, and 404 after opening the collection and running the API locally; save them under `screenshots/`.
+- A genuine live API capture is included at [screenshots/day-01-students-api.png](screenshots/day-01-students-api.png).
 
 ## Useful commands
 

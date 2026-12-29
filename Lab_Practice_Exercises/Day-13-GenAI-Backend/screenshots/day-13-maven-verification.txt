@@ -1,0 +1,9 @@
+Day 13 generated REST test verification
+Source: Maven Surefire XML reports from Backend Labs 01 and 04.
+
+Day-01-Spring-REST | com.wipro.studentapi.controller.StudentControllerTest | tests=6, failures=0, errors=0, skipped=0
+Day-01-Spring-REST | com.wipro.studentapi.service.StudentServiceTest | tests=3, failures=0, errors=0, skipped=0
+Day-04-Exception-Handling | com.wipro.validationapi.controller.StudentControllerTest | tests=6, failures=0, errors=0, skipped=0
+Day-04-Exception-Handling | com.wipro.validationapi.service.StudentServiceTest | tests=4, failures=0, errors=0, skipped=0
+
+TOTAL: 19 tests, 0 failures, 0 errors.

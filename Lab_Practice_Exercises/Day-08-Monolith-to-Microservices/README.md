@@ -1,4 +1,4 @@
-﻿# Backend Lab 08: Monolith to Microservices
+# Backend Lab 08: Monolith to Microservices
 
 ## Objective
 Split the Lab 07 modules into three separately runnable Spring Boot applications: Student (8081), Course (8082), and Marks (8083).
@@ -29,4 +29,4 @@ Each service README lists its endpoints. Stop each app with Ctrl+C. Import the s
 - Marks: CRUD `/marks` and `/marks/{id}` on port 8083.
 
 ## Verification
-Verified on 28 Dec 2026 with Maven 3.9.9 and Java 25.0.1 (compiled with `--release 21`). Each independent project passed its MockMvc test (1 test, 0 failures), and live POST/list checks returned 201/200 for all three services. Eureka client registration is covered in Lab 09. The workstation already has an nginx listener on port 8081, so Student Service was live-tested on port 8091 using `-Dspring-boot.run.arguments=--server.port=8091`; its configured assignment port remains 8081. No screenshots have been fabricated.
+Verified on 28 Dec 2026 with Maven 3.9.9 and Java 25.0.1 (compiled with `--release 21`). Each independent project passed its MockMvc test (1 test, 0 failures), and live POST/list checks returned 201/200 for all three services. Eureka client registration is covered in Lab 09. The workstation already has an nginx listener on port 8081, so Student Service was live-tested on port 8091 using `-Dspring-boot.run.arguments=--server.port=8091`; its configured assignment port remains 8081. Live Student Service output is captured in [screenshots/day-08-student-service.png](screenshots/day-08-student-service.png).

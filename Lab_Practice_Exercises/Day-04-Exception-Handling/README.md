@@ -37,3 +37,6 @@ Verified on 28 Dec 2026 with Maven 3.9.9 and Java 25.0.1 (compiled with `--relea
 - `mvn test`: **BUILD SUCCESS** — 10 service and MockMvc tests, 0 failures.
 - Live HTTP checks: list 200; missing student 404; valid create 201; duplicate email 409; invalid marks 400; blank name/malformed email 400.
 - Screenshots remain pending genuine Postman captures. None have been fabricated.
+
+
+Genuine live API response: [screenshots/day-04-validation-api.png](screenshots/day-04-validation-api.png).

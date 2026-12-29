@@ -35,3 +35,6 @@ Open `http://localhost:8761` for the dashboard. The registry API is `http://loca
 ## Verification
 
 Verified on 28 Dec 2026 with Java 25.0.1 and Maven 3.9.9. The Eureka server test passed (1 test, 0 failures); Student Service tests passed (2 tests, 0 failures). Live verification showed `STUDENT-SERVICE`, `COURSE-SERVICE`, and `MARKS-SERVICE` each registered with status `UP`. Their list endpoints returned HTTP 200 at `/students`, `/courses`, and `/marks`. A course created through Course Service was fetched through Student Service's Feign client by service ID and returned the expected course name and credits. The workstation has an existing listener on port 8081, so Student Service was started on 8091 for this check. The Eureka dashboard returned HTTP 200.
+
+
+Live registry screenshot: [screenshots/day-09-eureka-dashboard.png](screenshots/day-09-eureka-dashboard.png).

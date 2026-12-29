@@ -55,3 +55,6 @@ The `simulateFailure=true` switch throws an exception before the downstream requ
 ## Verification
 
 Verified on 28 Dec 2026 with Java 25.0.1 and Maven 3.9.9. The API test passed (1 test, 0 failures) and checked fallback, OPEN state, and rejection while open. Live checks observed CLOSED → OPEN → HALF_OPEN → CLOSED. Two successful Course Service probes were needed to leave HALF_OPEN, as configured. The Course lookup after recovery returned `Cloud Fundamentals` through Eureka and Spring Cloud LoadBalancer.
+
+
+Live circuit screenshots: [OPEN](screenshots/day-11-circuit-open.png) and [CLOSED after two successful HALF_OPEN probes](screenshots/day-11-circuit-closed.png).

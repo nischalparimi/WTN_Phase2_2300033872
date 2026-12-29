@@ -33,3 +33,7 @@ The REST collection expects 200, 404, 201, 400, 200, and 204 responses for the c
 ## Verification
 
 Verified on 28 Dec 2026. Lab 01 and Lab 04 Maven tests passed. The Lab 02 verification SQL ran against the MySQL 8.4.13 container: `students` existed, the row for Nila Sen was returned, and the marks-above-80 filter returned her 93-mark record. The complete evaluation and query outputs are documented in `Evaluation-Report.md`.
+
+## Screenshot evidence
+
+[Captured Maven test output](screenshots/day-13-maven-test-results.png) is included with the verification log in screenshots/day-13-maven-verification.txt.

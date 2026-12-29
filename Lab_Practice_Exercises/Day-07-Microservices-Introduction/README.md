@@ -74,3 +74,6 @@ Verified on 28 Dec 2026 with Maven 3.9.9 and Java 25.0.1 (compiled with `--relea
 - `mvn test`: **BUILD SUCCESS** — 3 module integration tests, 0 failures.
 - Live GET requests returned the seeded departments and courses. Registering a student returned 201; the Marks module then recorded a mark for that student with 201.
 - Screenshots remain pending genuine Postman captures. None have been fabricated.
+
+
+Genuine monolith student API screenshot: [screenshots/day-07-monolith-students.png](screenshots/day-07-monolith-students.png).

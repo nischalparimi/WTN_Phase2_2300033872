@@ -31,3 +31,6 @@ Verified on 28 Dec 2026 with Maven 3.9.9 and Java 25.0.1 (compiled with `--relea
 - `mvn test`: **BUILD SUCCESS** — 10 JUnit/Mockito/MockMvc tests, 0 failures.
 - Live API checks: GET list 200, POST 201, and missing student 404.
 - Screenshots remain pending genuine Postman captures. None have been fabricated.
+
+
+Genuine live API response: [screenshots/day-05-student-tests-api.png](screenshots/day-05-student-tests-api.png).
