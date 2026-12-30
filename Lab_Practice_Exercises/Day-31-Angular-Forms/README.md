@@ -27,10 +27,8 @@ The dev proxy forwards `/api/**` to `http://localhost:8092/**`. Open <http://loc
 
 ## Verification
 
-- Production build passed.
-- 6 test files and 7 tests passed, including reactive required validation and a mocked Spring POST.
-- A live temporary student was POSTed through the proxy and deleted through the proxy after verification.
-- Genuine browser capture: screenshots/angular-day-31-forms.png.
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. Production build succeeded; `npm test -- --watch=false` passed 7 tests across 6 files. The Angular app returned HTTP 200. Through its API proxy, invalid registration returned 400; a valid temporary registration returned 201 and was deleted with 204. Reviewed the existing screenshot showing both template-driven and reactive registration forms. The Day 01 API is in-memory; no pre-existing records were changed. No source or screenshot files were changed.
+
 
 ## Problem Statement
 

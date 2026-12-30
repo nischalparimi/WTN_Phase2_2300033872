@@ -38,8 +38,7 @@ Build the production bundle with `npm run build`.
 
 ## Verification
 
-Created with the official Vite React template using `npm create vite@latest . -- --template react --yes`. Installed with Node.js 22.19.0 and npm 10.9.3; the generated Vite version is 8.4.6. `npm run build` succeeded. A live Vite server returned HTTP 200 for `/` and `/src/App.jsx`, including the Welcome component props. A genuine Edge headless browser capture is in `screenshots/react-lab-01.png`. Node.js 22.19 meets Vite's current minimum of 22.12. Vite setup guidance: [Getting Started](https://vite.dev/guide/).
-
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. `npm run build` and `npm run lint` succeeded. No automated test script is defined. Started Vite on port 5174; `/` returned HTTP 200. Reviewed the existing screenshot: it shows the Welcome page and Asha Rao's displayed student details. No source or screenshot files were changed.
 ## Problem Statement
 
 A developer needs a minimal React application with a working Vite entry point and repeatable development and build commands.

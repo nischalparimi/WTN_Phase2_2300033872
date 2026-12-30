@@ -26,9 +26,10 @@ Open <http://localhost:4200/>. Change the child input to observe `ngOnChanges`; 
 - `src/app/components/student/student.ts` controls mount/unmount and the input value.
 - `src/app/components/student-lifecycle/student-lifecycle.ts` implements the eight hooks and timeout cleanup.
 
-## Screenshot
+## Verification
 
-`npm run build` succeeded and all 7 tests passed. The live app screenshot is screenshots/angular-day-28-final.png.
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. Production build succeeded; `npm test -- --watch=false` passed 7 tests across 5 files. The development server returned HTTP 200 on port 4228. Reviewed the existing screenshot showing lifecycle controls and the visible hook trace. No source or screenshot files were changed.
+
 
 ## Problem Statement
 

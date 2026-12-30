@@ -35,10 +35,8 @@ Open <http://localhost:4200/>. Search and sort the student table, page through r
 
 ## Verification
 
-- The production Angular build passed. The initial budget warning threshold was raised to 800 kB for the Material table/dialog bundle (734 kB raw, 155 kB estimated transfer); the build now completes without a budget warning.
-- `npm test -- --watch=false`: 6 test files and 8 tests passed.
-- Live API CRUD through the proxy: POST created a test student, PUT updated it, DELETE removed it, and a follow-up GET returned 404. The temporary student was cleaned up.
-- Genuine running dashboard capture: screenshots/angular-day-32-dashboard.png.
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. Production build succeeded with an initial bundle of 734.13 kB raw and no budget warning; `npm test -- --watch=false` passed 8 tests across 6 files. The Angular app returned HTTP 200. Through its API proxy, the existing list loaded; a temporary student was created (201), updated (200), and deleted (204). Reviewed the existing screenshot showing the Material dashboard, table, search, paging, and actions. The Day 01 API is in-memory; no pre-existing records were changed. No source or screenshot files were changed.
+
 
 ## Problem Statement
 

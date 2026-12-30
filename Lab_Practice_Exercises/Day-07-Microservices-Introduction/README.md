@@ -69,14 +69,13 @@ Departments and courses return seeded records. Creating a student with departmen
 ## Verification Scope
 Recorded Maven tests and live API results are listed in Verification.
 ## Verification
-Verified on 28 Dec 2026 with Maven 3.9.9 and Java 25.0.1 (compiled with `--release 21`).
+Verified on 29 Dec 2026 with JDK 21.0.8, Maven 3.9.9, and Spring Boot 3.5.6. **Status: PASS.**
 
-- `mvn test`: **BUILD SUCCESS** — 3 module integration tests, 0 failures.
-- Live GET requests returned the seeded departments and courses. Registering a student returned 201; the Marks module then recorded a mark for that student with 201.
-- A genuine live API screenshot is linked in Screenshots.
-
-
-Genuine monolith student API screenshot: screenshots/day-07-monolith-students.png.
+- `mvn -B verify` completed with `BUILD SUCCESS`; all 3 module integration tests passed with 0 failures, errors, or skips. The executable JAR was packaged.
+- The single Spring Boot monolith started on port 8087. GET requests to departments, courses, students, and marks returned 200. Temporary department and course creation returned 200; student registration returned 201 with department and course IDs; recording marks through the Marks module returned 201.
+- The student list and marks list returned the created records. Registration with an unknown department or course returned 404; recording marks outside 0–100 returned 400; recording marks for an unknown student returned 404.
+- Modules use in-memory stores; database connectivity does not apply. Stopping the application cleared the temporary test records and restored seeded data on next startup.
+- The existing screenshot in `screenshots/day-07-monolith-students.png` was reviewed. It shows the empty initial student list, matching the live application before temporary registration. It was not modified.
 
 ## Problem Statement
 

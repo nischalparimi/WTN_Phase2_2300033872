@@ -28,8 +28,7 @@ Open the local address printed by Vite. The page displays five records with depa
 
 ## Verification
 
-Scaffolded as an independent Vite React project. `npm run build` succeeded with Vite 8.4.6. A genuine browser screenshot showing all five cards is in `screenshots/react-lab-02.png`. The official Vite setup guide is at [vite.dev/guide](https://vite.dev/guide/).
-
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. `npm run build` and `npm run lint` succeeded; no automated test script is defined. Started Vite on port 5175; `/` and `/src/App.jsx` returned HTTP 200. Reviewed the existing screenshot: it shows five student records rendered in the directory. No source or screenshot files were changed.
 ## Problem Statement
 
 The interface needs small reusable React components instead of one monolithic view.

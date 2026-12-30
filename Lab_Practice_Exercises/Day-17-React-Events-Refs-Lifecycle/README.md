@@ -23,8 +23,7 @@ The controlled value updates while typing. Submit reads the current DOM value th
 
 ## Verification
 
-Independent Vite 8.4.6 React project. `npm run build` and `npm run lint` both passed. A genuine browser screenshot of the focus button, form, lifecycle toggle, and initial output is in `screenshots/react-lab-04.png`.
-
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. `npm run build` and `npm run lint` succeeded; no automated test script is defined. Started Vite on port 5177; `/` and `/src/App.jsx` returned HTTP 200. Reviewed the event/ref handlers and lifecycle demo implementation; the existing screenshot shows the input, submit, focus, and mount/unmount controls. No source or screenshot files were changed.
 ## Problem Statement
 
 The React page needs event handling and element refs while demonstrating component lifecycle behavior.

@@ -47,17 +47,8 @@ The checked-in `package.json` and `package-lock.json` are the source of truth fo
 
 ## Verification
 
-Commands run successfully:
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. The production `ng build` succeeded. `ng test --watch=false` passed 6 tests across 5 spec files. Started the Angular development server on port 4201; `/` returned HTTP 200. Reviewed the existing screenshot showing the workspace and composed student component. The restricted sandbox initially denied Angular's child-process spawn with `spawn EPERM`; build, tests, and runtime succeeded when rerun with the permitted process-launch context. No source or screenshot files were changed.
 
-```powershell
-npm run build
-npm test -- --watch=false
-npm start -- --host 127.0.0.1
-```
-
-Result: production build completed, all 5 test files and 6 tests passed, and the dev server rendered the composed page at `http://127.0.0.1:4200/`.
-
-Screenshot captured from the running app: Angular Lab 02.
 
 ## Notes
 

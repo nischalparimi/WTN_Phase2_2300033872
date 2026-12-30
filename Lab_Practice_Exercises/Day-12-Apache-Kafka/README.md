@@ -62,11 +62,11 @@ Import `postman/Student-Events.postman_collection.json` for the same producer an
 
 ## Verification
 
-Verified on 28 Dec 2026 with Java 25.0.1, Maven 3.9.9, and Apache Kafka Docker image 4.1.2. Student producer and Marks listener tests passed (1 test each). Live POST returned HTTP 202; the event appeared at the Marks consumer endpoint with the expected student ID, name, email, and department. Kafka listed the `student-events` topic. Apache documents the JVM Docker image and default local broker port in its [Kafka Docker guide](https://kafka.apache.org/41/getting-started/docker/); Spring Boot's Kafka JSON serializer and deserializer settings are covered in its [Kafka reference](https://docs.spring.io/spring-boot/3.5/reference/messaging/kafka.html).
+Verified on 29 Dec 2026 with JDK 21.0.8, Maven 3.9.9, and the existing Apache Kafka 4.1.2 broker. `mvn -B verify` succeeded for both services: Student Service 1 test passed and Marks Service 1 test passed; both packaged successfully, with 0 failures, errors, or skipped tests. Mockito emitted a non-blocking self-attach warning.
 
+The broker was reachable at `localhost:9092`. The existing `student-events` topic had 1 partition and replication factor 1; partition 0 had leader 1 and ISR 1. Both services started and connected. A POST to Student Service returned the event for student ID 1798553439 with HTTP 202; the Marks consumer endpoint returned the matching name, email, and department. This verified the producer acknowledgement and consumer processing path. The uniquely identified verification event (student ID 1798553439) was appended to the existing topic and remains in its log; no earlier records or consumer offsets were deleted or reset.
 
-Live consumer output after publishing a test event: screenshots/day-12-consumer-events.png. The Kafka student-events topic was listed from the broker.
-
+Reviewed the existing consumer screenshot. It shows a separate `WTN Kafka Evidence` event (student ID 4299), so it remains valid consumer-output evidence but does not depict the temporary live verification event above. No screenshot was changed.
 ## Problem Statement
 
 A student registration must be published as an event that a separate service can consume asynchronously.

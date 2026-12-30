@@ -32,8 +32,11 @@ The REST collection expects 200, 404, 201, 400, 200, and 204 responses for the c
 
 ## Verification
 
-Verified on 28 Dec 2026. Lab 01 and Lab 04 Maven tests passed. The Lab 02 verification SQL ran against the MySQL 8.4.13 container: `students` existed, the row for Nila Sen was returned, and the marks-above-80 filter returned her 93-mark record. The complete evaluation and query outputs are documented in `Evaluation-Report.md`.
+Status on 29 Dec 2026: **PASS**. The repository has no application build of its own; the evaluation was run against Labs 01, 04, and the Lab 02 database. Using cached Maven 3.9.9 with JDK 21.0.8, `mvn -B verify` succeeded for Lab 01 (9 tests) and Lab 04 (10 tests): 19 total, 0 failures, 0 errors, 0 skipped. Both JARs packaged successfully. Mockito emitted a non-blocking dynamic-agent warning.
 
+The generated REST cases were exercised against Lab 01 on port 8090: list 200, get existing student 200, get missing student 404, create valid student 201, reject invalid student 400, update the created student 200, and delete that same temporary student 204. The temporary in-memory record was removed. All four generated SQL queries were run as read-only SELECTs against the existing MySQL 8.4 database. They returned the student rows, department aggregate, marks-above-80 result, and email lookup; the matching row was Nila Sen with 93 marks. No database records were changed.
+
+Reviewed the evaluation report and both existing Maven evidence files. The screenshot displays the same 19 passing tests recorded in the text log. No source or test files were changed.
 ## Screenshot evidence
 
 Captured Maven test output is included with the verification log in screenshots/day-13-maven-verification.txt.

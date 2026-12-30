@@ -23,8 +23,7 @@ The controlled form shows validation messages and renders a submitted student su
 
 ## Verification
 
-Independent Vite 8.4.6 React project. `npm run build` and `npm run lint` both passed. A genuine screenshot of both forms is in `screenshots/react-lab-05.png`.
-
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. `npm run build` and `npm run lint` succeeded; no automated test script is defined. Started Vite on port 5178; `/` and `/src/App.jsx` returned HTTP 200. Reviewed the controlled and uncontrolled form handlers and validation logic; the existing screenshot shows both registration forms and their fields. No source or screenshot files were changed.
 ## Problem Statement
 
 Form fields need controlled values, validation, and clear feedback before submission.

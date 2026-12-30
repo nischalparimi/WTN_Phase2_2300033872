@@ -33,11 +33,14 @@ Repeat for `course-service` and `marks-service`. The default ports are 8081, 808
 Open `http://localhost:8761` for the dashboard. The registry API is `http://localhost:8761/eureka/apps`; request it with `Accept: application/json` to inspect registered services and status. Call `GET /students/course-catalog/{courseId}` on Student Service to retrieve a course through Feign and Eureka based load balancing; first create the course with `POST /courses` or use an existing course ID.
 
 ## Verification
+Verified on 29 Dec 2026 with JDK 21.0.8, Maven 3.9.9, Spring Boot 3.5.15, and Spring Cloud 2025.0.3. **Status: PASS.**
 
-Verified on 28 Dec 2026 with Java 25.0.1 and Maven 3.9.9. The Eureka server test passed (1 test, 0 failures); Student Service tests passed (2 tests, 0 failures). Live verification showed `STUDENT-SERVICE`, `COURSE-SERVICE`, and `MARKS-SERVICE` each registered with status `UP`. Their list endpoints returned HTTP 200 at `/students`, `/courses`, and `/marks`. A course created through Course Service was fetched through Student Service's Feign client by service ID and returned the expected course name and credits. The workstation has an existing listener on port 8081, so Student Service was started on 8091 for this check. The Eureka dashboard returned HTTP 200.
-
-
-Live registry screenshot: screenshots/day-09-eureka-dashboard.png.
+- `mvn -B verify` completed with `BUILD SUCCESS`; the Eureka server test passed (1 test, 0 failures, errors, or skips). The executable JAR was packaged.
+- The Eureka dashboard and registry API returned HTTP 200. Student Service (port 8091 because 8081 was occupied), Course Service (8082), and Marks Service (8083) registered with status `UP`.
+- The existing file-backed H2 schemas for all three services validated without schema updates. Live create, get, update, and delete checks passed for each service. Temporary records were removed and original row counts were restored: Student 1, Course 3, Marks 2.
+- Student Service fetched a newly created Course through Feign and Eureka by service ID and returned the expected course. The registry and services were stopped after verification.
+- The existing Eureka dashboard screenshot was reviewed; it shows all three services `UP`, matching the live registry. It was not modified.
+- The temporary inserts advanced H2 identity sequences; existing records were preserved and baseline row counts restored.
 
 ## Problem Statement
 

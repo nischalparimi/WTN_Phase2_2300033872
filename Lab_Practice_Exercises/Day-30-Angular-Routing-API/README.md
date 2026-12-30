@@ -38,11 +38,7 @@ The Angular dev server proxies `/api/**` to `http://localhost:8082/**` and remov
 
 ## Verification
 
-- `npm run build`: passed.
-- `npm test -- --watch=false`: 6 files and 8 tests passed.
-- Live integration: list and detail returned MySQL data; POST created a temporary student through the proxy; GET returned it; DELETE removed it; the follow-up GET returned 404. The temporary row was removed.
-- Genuine running browser capture: screenshots/angular-day-30-live.png.
-
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. Production build succeeded; `npm test -- --watch=false` passed 8 tests across 6 files. Routes `/home`, `/students`, `/students/1`, and `/add-student` returned HTTP 200. The `/api/students` proxy returned the existing Nila Sen row, and `/api/students/1` returned its detail. A temporary student was created through the proxy (201), read back by ID, deleted (204), and then returned 404. Day 02 Spring Boot connected to MySQL on port 3307 with Hibernate schema mode overridden to `validate`, so this run made no schema changes. Existing screenshots were reviewed: one shows the loading state and the other shows the loaded row. No pre-existing database records, source, or screenshots were changed.
 ## Problem Statement
 
 Student list and detail views need Angular routing and data from the Spring REST API.

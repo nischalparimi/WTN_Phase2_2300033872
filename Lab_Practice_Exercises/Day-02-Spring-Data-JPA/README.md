@@ -56,13 +56,12 @@ The collection's POST request creates a persistent record; use a unique email fo
 Repository tests use an in-memory H2 database in MySQL compatibility mode. The MySQL-backed API returns stored rows as JSON; IDs depend on prior inserts.
 
 ## Verification
-Verified on 28 Dec 2026 with Maven 3.9.9, Spring Boot 3.5.6, MySQL 8.4.13, and the installed Java 25.0.1 runtime (source compiled with `--release 21`).
+Verified on 29 Dec 2026 with JDK 21.0.8, Maven 3.9.9, Spring Boot 3.5.6, and the available MySQL 8.4.13 database.
 
-- Recorded Maven result: BUILD SUCCESS, 4 repository tests, 0 failures.
-- Live database checks: GET list 200; POST 201 (generated ID 1); GET by ID 200; department, exact-name, and marks filters returned the created row.
-- A direct query in MySQL returned `1 | Nila Sen | Computer Science | nila.sen@example.com | 93`.
-- A genuine live API response backed by MySQL is captured in screenshots/day-02-mysql-students-api.png.
-
+- `mvn -B verify` completed with `BUILD SUCCESS`; all 4 repository tests passed with 0 failures, errors, or skips. Tests used the configured in-memory H2 database.
+- The packaged application connected to the MySQL datasource configured by the local `.env` credentials. Schema validation succeeded, and the application started on port 8083 for this check.
+- Live API checks passed: `GET /students` (200), `POST /students` (201), `GET /students/{id}` (200), department filter (200), exact student-name filter (200), and marks-greater-than filter (200). `DELETE /students/{id}` returned 204; a following list confirmed the temporary verification record was gone.
+- The original MySQL row remained present after cleanup. The existing screenshot in `screenshots/day-02-mysql-students-api.png` was reviewed and its displayed student matches the live list response.
 ## Problem Statement
 
 Student records must survive application restarts and support the repository lookup and filter operations in the lab.

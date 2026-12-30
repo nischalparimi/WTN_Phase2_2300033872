@@ -41,11 +41,14 @@ Run `mvn test` to check that all three discovery-based route definitions load. I
 Expected response: each direct and gateway list request returns HTTP 200 with the same JSON body. An unregistered service produces a gateway 503 because the `lb://` route cannot resolve a healthy instance.
 
 ## Verification
+Verified on 29 Dec 2026 with JDK 21.0.8, Maven 3.9.9, Spring Boot 3.5.15, and Spring Cloud 2025.0.3. **Status: PASS.**
 
-Verified on 28 Dec 2026 with Java 25.0.1 and Maven 3.9.9. The route-definition test passed (1 test, 0 failures). Live GET requests to the Student, Course, and Marks services returned HTTP 200 directly and through Gateway, and each direct body matched its gateway response. Through Gateway, all three services also passed POST 201, GET 200, PUT 200, DELETE 204, and missing-resource GET 404 checks. The port overrides above were required by existing local listeners. The official Spring Cloud Gateway documentation describes discovery routes using `lb://service-name` and requiring Spring Cloud LoadBalancer: [DiscoveryClient Route Definition Locator](https://docs.spring.io/spring-cloud-gateway/reference/4.2/spring-cloud-gateway/the-discoveryclient-route-definition-locator.html).
-
-
-Live Gateway student route response: screenshots/day-10-gateway-students.png.
+- `mvn -B verify` completed with `BUILD SUCCESS`; the route test passed (1 test, 0 failures, errors, or skips). The executable JAR was packaged.
+- Eureka and all three file-backed services started with schema validation enabled. Student Service used port 8091 because 8081 was occupied; Gateway used port 8084 because 8080 was occupied.
+- Direct and Gateway list requests for Student, Course, and Marks each returned HTTP 200 with identical JSON bodies. Gateway CRUD returned create 201, get/update 200, and delete 204 for each service.
+- Gateway routing through Student Service, Feign, Eureka, and Course Service returned the requested course. Temporary records were deleted; the original H2 row counts were restored (Student 1, Course 3, Marks 2).
+- The existing screenshot in `screenshots/day-10-gateway-students.png` was reviewed and its student data matches the live direct and Gateway responses. It was not modified.
+- The applications use existing H2 files; schema validation was used to avoid schema updates. Temporary inserts advanced identity sequences while preserving existing rows.
 
 ## Problem Statement
 

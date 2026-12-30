@@ -38,7 +38,8 @@ Use the browser to navigate Home → Students → a student ID, and follow the N
 
 ## Verification
 
-`npm run build` and `npm run lint` passed. Live Node checks returned 3 rows from both list and stream endpoints, student 2 as Rahul Das, 404 for student 999, and 405 for POST. A genuine browser screenshot of the `/students/2` nested dynamic route is in `screenshots/react-lab-08.png`.
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. `npm run build` and `npm run lint` succeeded; no automated test script is defined. The Node server returned HTTP 200 for `GET /students`, `GET /students/2`, and `GET /students-stream`; student 2 was Rahul Das and the list/stream contained three rows. Unknown ID returned 404 and POST returned 405. The existing screenshot shows the nested `/students/2` route. No data or source files were changed.
+
 
 ## Problem Statement
 

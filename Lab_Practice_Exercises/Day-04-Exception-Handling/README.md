@@ -32,14 +32,13 @@ All errors use an `ApiError` response containing timestamp, status, error, messa
 ## Verification Scope
 Automated service and MockMvc tests are included; recorded Maven and live API results follow.
 ## Verification
-Verified on 28 Dec 2026 with Maven 3.9.9 and Java 25.0.1 (compiled with `--release 21`).
+Verified on 29 Dec 2026 with JDK 21.0.8, Maven 3.9.9, and Spring Boot 3.5.6.
 
-- `mvn test`: **BUILD SUCCESS** — 10 service and MockMvc tests, 0 failures.
-- Live HTTP checks: list 200; missing student 404; valid create 201; duplicate email 409; invalid marks 400; blank name/malformed email 400.
-- A genuine live API screenshot is linked in Screenshots.
-
-
-Genuine live API response: screenshots/day-04-validation-api.png.
+- `mvn -B verify` completed with `BUILD SUCCESS`; all 10 tests passed (6 controller and 4 service) with 0 failures, errors, or skips. The executable JAR was packaged.
+- The in-memory application started on port 8084. `GET /students` returned the two seeded students (200); a valid create returned 201, a valid update returned 200, and delete returned 204.
+- `StudentNotFoundException` returned a structured `ApiError` with HTTP 404. `DuplicateStudentException` returned a structured `ApiError` with HTTP 409. `InvalidMarksException` returned HTTP 400 with its custom message for marks -1 and 101.
+- Bean validation rejected a blank name, blank department, and malformed email with HTTP 400 and field details. Invalid marks on update also returned HTTP 400. Deleting a missing student returned HTTP 404.
+- The temporary student was deleted after the checks. The existing screenshot in `screenshots/day-04-validation-api.png` was reviewed and its two seeded students match the live list response.
 
 ## Problem Statement
 

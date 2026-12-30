@@ -23,9 +23,10 @@ npm start
 
 Open <http://localhost:4200/> and click a card's **View profile** button. The selected name and department appear below the list. Verify compilation and tests with `npm run build` and `npm test -- --watch=false`.
 
-## Screenshot
+## Verification
 
-`npm run build` succeeded and all 7 tests passed. A running browser capture is saved in screenshots/angular-day-27.png.
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. Production build succeeded; `npm test -- --watch=false` passed 7 tests across 5 files. The development server returned HTTP 200 on port 4227. Reviewed the existing screenshot showing three child student cards with profile buttons and the selected-profile output area. No source or screenshot files were changed.
+
 
 ## Problem Statement
 

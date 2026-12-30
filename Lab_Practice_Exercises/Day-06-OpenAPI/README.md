@@ -29,15 +29,13 @@ In Swagger UI, expand Students, inspect the path parameter and optional `departm
 ## Verification Scope
 The recorded Maven test and live Swagger UI results are listed in Verification.
 ## Verification
-Verified on 28 Dec 2026 with Maven 3.9.9, Spring Boot 3.5.6, springdoc 2.10.3, and Java 25.0.1 (compiled with `--release 21`).
+Verified on 29 Dec 2026 with JDK 21.0.8, Maven 3.9.9, Spring Boot 3.5.6, and springdoc 2.10.3. **Status: PASS.**
 
-- `mvn test`: **BUILD SUCCESS** — 4 integration tests, 0 failures.
-- Live Swagger UI `/swagger-ui/index.html` returned 200 and `/v3/api-docs` returned 200 with GET, POST, PUT, and DELETE paths.
-- Live CRUD requests returned GET 200, POST 201, PUT 200, and DELETE 204.
-- A genuine live API screenshot is linked in Screenshots.
-
-
-Live Swagger UI: screenshots/day-06-swagger-ui-final.png.
+- `mvn -B verify` completed with `BUILD SUCCESS`; all 4 integration tests passed with 0 failures, errors, or skips. The executable JAR was packaged.
+- The application started on port 8086. Swagger UI, `/v3/api-docs`, and `/v3/api-docs.yaml` each returned HTTP 200. The generated document included student GET/POST and ID GET/PUT/DELETE operations.
+- Live student checks passed: list 200, department filter 200, create 201, find by ID 200, update 200, and delete 204. The temporary student was deleted after testing. This application uses an in-memory repository; database connectivity does not apply.
+- The existing screenshot in `screenshots/day-06-swagger-ui-final.png` was reviewed and shows the Student Management API and CRUD operations. It was not modified.
+- Maven emitted non-blocking Mockito dynamic-agent and Springdoc endpoint-enabled warnings. No test or runtime failures occurred.
 
 ## Problem Statement
 

@@ -26,14 +26,13 @@ The in-memory API listens at `http://localhost:8085`. Import `postman/Student-Te
 ## Verification Scope
 The recorded Maven test results and live API checks are listed in Verification.
 ## Verification
-Verified on 28 Dec 2026 with Maven 3.9.9 and Java 25.0.1 (compiled with `--release 21`).
+Verified on 29 Dec 2026 with JDK 21.0.8, Maven 3.9.9, and Spring Boot 3.5.6. **Status: PASS.**
 
-- `mvn test`: **BUILD SUCCESS** — 10 JUnit/Mockito/MockMvc tests, 0 failures.
-- Live API checks: GET list 200, POST 201, and missing student 404.
-- A genuine live API screenshot is linked in Screenshots.
-
-
-Genuine live API response: screenshots/day-05-student-tests-api.png.
+- `mvn -B verify` completed with `BUILD SUCCESS`; all 10 tests passed (5 service and 5 controller) with 0 failures, errors, or skips. The executable JAR was packaged.
+- The in-memory application started on port 8085. `GET /students` returned the two seeded students (200); create returned 201; find by ID returned 200; missing ID returned 404; delete returned 204 and a follow-up GET returned 404.
+- The temporary student was deleted after the checks. The application uses an in-memory repository; database connectivity does not apply.
+- The existing screenshot in `screenshots/day-05-student-tests-api.png` was reviewed and matches the live seeded list. It was not modified.
+- Maven emitted a non-blocking Mockito dynamic-agent warning during tests. No test failures or runtime issues were observed.
 
 ## Problem Statement
 

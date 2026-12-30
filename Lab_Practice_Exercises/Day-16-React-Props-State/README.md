@@ -19,8 +19,7 @@ The counter supports increase, decrease, and reset. Edit three marks to see the 
 
 ## Verification
 
-This is an independent Vite 8.4.6 project. `npm run build` and `npm run lint` both succeeded. A genuine browser screenshot of the three demos and their initial computed values is in `screenshots/react-lab-03.png`.
-
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. `npm run build` and `npm run lint` succeeded; no automated test script is defined. Started Vite on port 5176; `/` and `/src/App.jsx` returned HTTP 200. Reviewed the component implementation and screenshot showing the counter, marks calculator, and student search state. No source or screenshot files were changed.
 ## Problem Statement
 
 The UI needs parent-supplied component data and local state that changes in response to user actions.

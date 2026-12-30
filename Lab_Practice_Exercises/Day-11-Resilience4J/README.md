@@ -53,11 +53,13 @@ Invoke-RestMethod http://localhost:8085/demo/state
 The `simulateFailure=true` switch throws an exception before the downstream request, making the outage repeatable without stopping the Course Service.
 
 ## Verification
+Verified on 29 Dec 2026 with JDK 21.0.8, Maven 3.9.9, Spring Boot 3.5.15, Spring Cloud 2025.0.3, and Resilience4j. **Status: PASS.**
 
-Verified on 28 Dec 2026 with Java 25.0.1 and Maven 3.9.9. The API test passed (1 test, 0 failures) and checked fallback, OPEN state, and rejection while open. Live checks observed CLOSED → OPEN → HALF_OPEN → CLOSED. Two successful Course Service probes were needed to leave HALF_OPEN, as configured. The Course lookup after recovery returned `Cloud Fundamentals` through Eureka and Spring Cloud LoadBalancer.
-
-
-Live circuit screenshots: OPEN and CLOSED after two successful HALF_OPEN probes.
+- `mvn -B verify` completed with `BUILD SUCCESS`; the circuit-breaker API test passed (1 test, 0 failures, errors, or skips). The executable JAR was packaged.
+- With Eureka and Course Service running, a real Course lookup succeeded. Two simulated failures returned fallback responses and opened the breaker; a normal lookup while OPEN returned fallback; after 9 seconds it reached HALF_OPEN; two successful downstream probes returned it to CLOSED.
+- The existing Course database was started with schema validation; no database records were changed.
+- The new `screenshots/day-11-circuit-open-corrected.png` was captured from the live `/demo/state` page while the API returned `OPEN`; the copied PNG hash matches the browser capture. The existing CLOSED screenshot shows `CLOSED`. The older file named `day-11-circuit-open.png` shows `HALF_OPEN` and is retained as separate HALF_OPEN evidence.
+- Maven emitted non-blocking Mockito dynamic-agent and Spring Cloud LoadBalancer cache warnings. No build, test, or live runtime failures occurred.
 
 ## Problem Statement
 
@@ -96,8 +98,9 @@ The downstream failure sequence opens the circuit and uses its fallback; success
 
 ## Screenshots
 
-[day-11-circuit-closed.png](screenshots/day-11-circuit-closed.png)
-[day-11-circuit-open.png](screenshots/day-11-circuit-open.png)
+- CLOSED: [day-11-circuit-closed.png](screenshots/day-11-circuit-closed.png)
+- OPEN (new live capture): [day-11-circuit-open-corrected.png](screenshots/day-11-circuit-open-corrected.png)
+- HALF_OPEN (existing capture; filename retained): [day-11-circuit-open.png](screenshots/day-11-circuit-open.png)
 
 ## Learning Outcomes
 

@@ -31,7 +31,8 @@ The program describes three students, marks students with 80 or more as high sco
 
 ## Verification
 
-Run `npm run build` for strict TypeScript type checking, then `npm start` to execute the compiled JavaScript. Keep the generated terminal output with your lab notes; no terminal image is claimed as a screenshot.
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. `npm run build` passed the configured TypeScript compilation, and `npm start` completed successfully. Output described three students, identified Asha Rao and Meera Shah as high scorers, and reported a class average of 85.0. No automated test script is defined. Reviewed the existing terminal log and screenshot; the screenshot matches the recorded output. No TypeScript source or screenshot files were changed.
+
 
 ## Verification evidence
 

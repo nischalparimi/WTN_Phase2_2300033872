@@ -29,7 +29,13 @@ Each service README lists its endpoints. Stop each app with Ctrl+C. Import the s
 - Marks: CRUD `/marks` and `/marks/{id}` on port 8083.
 
 ## Verification
-Verified on 28 Dec 2026 with Maven 3.9.9 and Java 25.0.1 (compiled with `--release 21`). Each independent project passed its MockMvc test (1 test, 0 failures), and live POST/list checks returned 201/200 for all three services. Eureka client registration is covered in Lab 09. The workstation already has an nginx listener on port 8081, so Student Service was live-tested on port 8091 using `-Dspring-boot.run.arguments=--server.port=8091`; its configured assignment port remains 8081. Live Student Service output is captured in screenshots/day-08-student-service.png.
+Verified on 29 Dec 2026 with JDK 21.0.8, Maven 3.9.9, Spring Boot 3.5.15, and Spring Cloud 2025.0.3. **Status: PASS.**
+
+- `mvn -B verify` succeeded for all three apps: Student Service 2 tests, Course Service 1 test, and Marks Service 1 test. All 4 passed with 0 failures, errors, or skips; each executable JAR was packaged. Tests used isolated in-memory H2 databases.
+- Each existing file-backed H2 database opened successfully with Hibernate schema validation, so the stored schema was checked without applying schema updates. Temporary CRUD records were removed and the original row counts were restored: Student 1, Course 3, Marks 2.
+- Live CRUD checks passed for Course Service on port 8082, Student Service on port 8091, and Marks Service on port 8083. Student port 8091 was used because port 8081 was occupied. Create, find, update, delete, missing-ID responses, and post-cleanup counts matched expectations.
+- Student Service Feign lookup returned the existing Course Service record using a process-only SimpleDiscoveryClient mapping. No Eureka server was available; Eureka registration is covered by Lab 09 and was not claimed as verified here.
+- The three existing screenshots were reviewed and match the persisted service data. No screenshot was modified. Maven emitted non-blocking Mockito dynamic-agent and Spring Cloud LoadBalancer cache warnings.
 
 ## Problem Statement
 

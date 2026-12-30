@@ -23,7 +23,8 @@ Home, Courses, and About are public routes. `/students` is protected. The demo c
 
 ## Verification
 
-Independent Vite 8.4.6 project using React Router v7 declarative mode. `npm run build` and `npm run lint` passed. A genuine browser visit to `/students` while signed out redirected to the Login route; the resulting capture is in `screenshots/react-lab-07-protected-redirect.png`. The official docs describe `BrowserRouter`, `Routes`, and `Route` in [Routing](https://reactrouter.com/start/declarative/routing).
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. Production build and Oxlint both succeeded; no automated test script is defined. Vite returned HTTP 200 for `/`, `/students`, `/courses`, and `/about` on port 5190; route components and the protected-route implementation were inspected. The existing screenshot shows the signed-out Login view associated with the protected students route. No source or screenshot files were changed.
+
 
 ## Problem Statement
 

@@ -29,9 +29,10 @@ Open <http://localhost:4200/>. Select a department and switch the view. Verify t
 
 The implementation is in `src/app/components/student/`; `src/app/app.html` provides the page shell. `package.json`, `package-lock.json`, and `angular.json` define the Angular CLI workspace.
 
-## Screenshot
+## Verification
 
-`npm run build` succeeded; `npm test -- --watch=false` passed (7 tests). The app was run at localhost:4200 and the live output is captured in screenshots/angular-day-26.png.
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. Production build succeeded; `npm test -- --watch=false` passed 7 tests across 5 files. The development server returned HTTP 200 on port 4226. Reviewed the existing screenshot showing department and view selectors, cards, status styles, and pipe-formatted values. No source or screenshot files were changed.
+
 
 ## Problem Statement
 

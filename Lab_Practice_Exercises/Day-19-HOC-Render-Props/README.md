@@ -23,7 +23,8 @@ Student and course lists render with the HOC wrapper; typing filters the combine
 
 ## Verification
 
-Independent Vite 8.4.6 React project. `npm run build` and `npm run lint` passed. A genuine screenshot of all three patterns is in `screenshots/react-lab-06.png`.
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. Production build and Oxlint both succeeded; no automated test script is defined. Vite served `/` and `/src/App.jsx` with HTTP 200 on port 5189. Reviewed the existing screenshot showing the normal component, HOC-wrapped lists, and render-props filter UI. No source or screenshot files were changed.
+
 
 ## Problem Statement
 

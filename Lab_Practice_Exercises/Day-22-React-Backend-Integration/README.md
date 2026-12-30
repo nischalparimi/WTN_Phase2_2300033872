@@ -18,7 +18,7 @@ Use Node.js 22.12+, npm, and Java 21+. The React UI defaults to `http://localhos
 Start the Spring Boot Lab 01 app in one terminal on port 8090:
 
 ```powershell
-cd ../01-Backend-Spring-Boot/01-Spring-REST-API
+cd ../Day-01-Spring-REST
 mvn spring-boot:run "-Dspring-boot.run.arguments=--server.port=8090"
 ```
 
@@ -37,7 +37,8 @@ The initial Asha Rao and Rahul Das rows load from Spring Boot. Create and update
 
 ## Verification
 
-Backend Lab 01 allows CORS from `http://localhost:5173`. Its Maven suite passed with the added preflight test. Live preflight returned 200 with the allowed origin, and React loaded the two existing Spring Boot student records. `npm run build` and `npm run lint` passed. A genuine screenshot of the API-backed React list is in `screenshots/react-lab-09.png`.
+Verified on 29 Dec 2026 with Node.js 22.19.0 and npm 10.9.3. React production build and Oxlint succeeded; no frontend test script is defined. Started the React UI and Lab 01 Spring API: the frontend returned HTTP 200, the API CORS preflight for `http://localhost:5173` returned 200, and the API list returned the two existing students. A temporary in-memory student was created (201), updated (200), and deleted (204). The existing screenshot shows the API-backed list and controls. No pre-existing data or source/screenshot files were changed.
+
 
 ## Problem Statement
 

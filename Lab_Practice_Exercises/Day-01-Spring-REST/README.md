@@ -7,7 +7,7 @@ Build a small Spring Boot REST API to create, read, update and delete student re
 Spring Boot startup, REST controllers, HTTP methods and status codes, JSON request/response bodies, path variables, constructor dependency injection, bean validation, and an in-memory service.
 
 ## Requirements
-- JDK 21 (JDK 25 is currently detected on the author's machine; install/select JDK 21 to match the assignment)
+- JDK 21 (the latest verification used JDK 21.0.8)
 - Apache Maven 3.9 or newer
 - VS Code with Extension Pack for Java and Spring Boot Extension Pack, or another Java IDE
 - Postman (optional; curl.exe examples are included)
@@ -34,13 +34,13 @@ The server listens at `http://localhost:8080` by default. Stop it with Ctrl+C. R
 | PUT | `/students/1` | 200 and the updated student |
 | DELETE | `/students/1` | 204; repeating the delete returns 404 |
 
-For POST, select Body → raw → JSON in Postman and send:
+In Postman, select Body, then choose raw and JSON before sending:
 
 ```json
 {"studentName":"Meera Shah","department":"Computer Science","email":"meera@example.com","marks":91}
 ```
 
-For PUT, send the same shape with changed values to `/students/1`. POST/PUT reject missing names/departments/emails, malformed email addresses, and marks outside 0–100 with HTTP 400.
+For PUT, send the same shape with changed values to /students/1. POST and PUT reject missing names, departments, or emails; malformed email addresses; and marks outside 0 to 100 with HTTP 400.
 
 An importable Postman collection is in `postman/Student-REST-API.postman_collection.json`.
 
@@ -49,15 +49,19 @@ An importable Postman collection is in `postman/Student-REST-API.postman_collect
 
 ## Test and Screenshot Evidence
 
-The recorded Maven Surefire XML reports contain 6 controller tests and 3 service tests. All 9 tests passed with 0 failures and 0 errors. The endpoint checklist is above, and a live API capture is linked in Verification.
+The live API capture is linked in Verification below.
 
 ## Verification
 
-Verified on 28 Dec 2026 using Maven 3.9.9 and Spring Boot 3.5.6. The project compiles with `--release 21` and was run on the installed Java 25.0.1 runtime (JDK 21 is not installed).
+Verified on 29 Dec 2026 with JDK 21.0.8, Maven 3.9.9, and Spring Boot 3.5.6. Maven 3.9.9 was run from the local Maven distribution because mvn is not on PATH.
 
-- `mvn test`: **BUILD SUCCESS** — 9 tests, 0 failures, 0 errors.
-- Live HTTP checks were run on port 8081 because port 8080 was already occupied: GET list 200; GET existing student 200; GET missing student 404; POST 201; PUT 200; DELETE 204; invalid POST 400.
-- A genuine live API capture is included at screenshots/day-01-students-api.png.
+- mvn -B verify: BUILD SUCCESS; 9 tests passed (6 controller and 3 service), with 0 failures, 0 errors, and 0 skipped. The executable Spring Boot JAR was packaged.
+- The packaged JAR started successfully on port 8092. Port 8080 was already occupied; that process was left untouched.
+- GET /students returned HTTP 200 with Asha Rao and Rahul Das. GET /students/1 returned 200; GET /students/999 returned 404.
+- POST /students returned 201 and assigned ID 3. GET of the created student returned 200. PUT of the existing student returned 200; PUT of ID 999 returned 404. DELETE of the created student returned 204; subsequent GET and DELETE returned 404.
+- POST validation cases for blank name, blank department, invalid email, marks 101, and marks -1 returned HTTP 400. PUT with invalid email also returned 400 and did not change the saved student. GET with a nonnumeric ID returned 400.
+- An OPTIONS preflight from http://localhost:5173 returned 200 with Access-Control-Allow-Origin.
+- The existing screenshot at screenshots/day-01-students-api.png was reviewed and shows the API JSON list with the two seeded students.
 
 ## Useful commands
 
@@ -69,10 +73,10 @@ mvn spring-boot:run
 If port 8080 is occupied, run on another port:
 
 ```powershell
-mvn spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"
+mvn spring-boot:run "-Dspring-boot.run.arguments=--server.port=8092"
 ```
 
-The machine used for verification has Maven 3.9.9 in the local Maven wrapper cache, though `mvn` is not on PATH. Install Maven and JDK 21 for the usual commands and to run with the assignment's target JDK. The code's Java 21 compatibility was checked at compile time by Maven; runtime verification used Java 25.0.1.
+JDK 21.0.8 and JDK 25.0.1 are installed. Maven 3.9.9 is available from the local Maven distribution, but mvn is not on PATH.
 
 ## Problem Statement
 
