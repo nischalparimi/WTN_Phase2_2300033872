@@ -1,0 +1,47 @@
+server:
+  port: ${API_GATEWAY_PORT:8088}
+spring:
+  application:
+    name: api-gateway
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Foundation Sample Service
+        url: /api/sample/v3/api-docs
+      - name: Auth Service
+        url: /api/auth/v3/api-docs
+      - name: Farmer Service
+        url: /api/farmers/v3/api-docs
+      - name: Product Service
+        url: /api/products/v3/api-docs
+      - name: Inventory Service
+        url: /api/inventory/v3/api-docs
+      - name: Order Service
+        url: /api/orders/v3/api-docs
+      - name: Sandbox Payment Service
+        url: /api/payments/v3/api-docs
+      - name: Notification Service
+        url: /api/notifications/v3/api-docs
+    urls-primary-name: Order Service
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+info:
+  app:
+    name: Agriculture Marketplace API Gateway
+    phase: Backend foundation

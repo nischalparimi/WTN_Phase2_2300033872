@@ -1,0 +1,1 @@
+package com.wtn.agriculture.notification.repository;import org.springframework.data.jpa.repository.JpaRepository;import com.wtn.agriculture.notification.model.ProcessedEvent;public interface ProcessedEventRepository extends JpaRepository<ProcessedEvent,String>{}

@@ -1,0 +1,1 @@
+package com.wtn.agriculture.payment.repository;import org.springframework.data.jpa.repository.JpaRepository;import com.wtn.agriculture.payment.model.ProcessedEvent;public interface ProcessedEventRepository extends JpaRepository<ProcessedEvent,String>{}

@@ -1,0 +1,40 @@
+server:
+  port: ${INVENTORY_SERVICE_PORT:8099}
+spring:
+  application:
+    name: inventory-service
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:mysql://${INVENTORY_DB_HOST:localhost}:${INVENTORY_DB_PORT:3310}/agri_inventory?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${AGRI_MYSQL_USER:agri_app}
+    password: ${AGRI_MYSQL_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9093}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: true
+        enable.idempotence: true
+        acks: all
+    consumer:
+      group-id: inventory-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.wtn.agriculture.events
+        spring.json.use.type.headers: true
+eureka.client.service-url.defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+eureka.instance.prefer-ip-address: true
+auth.jwt.secret: ${AUTH_JWT_SECRET}
+auth.jwt.issuer: ${AUTH_JWT_ISSUER:agriculture-marketplace-auth}
+management.endpoints.web.exposure.include: health,info
+springdoc.api-docs.path: /api/inventory/v3/api-docs

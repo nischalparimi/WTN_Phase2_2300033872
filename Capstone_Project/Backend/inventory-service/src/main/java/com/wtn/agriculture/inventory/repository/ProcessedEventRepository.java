@@ -1,0 +1,1 @@
+package com.wtn.agriculture.inventory.repository;import org.springframework.data.jpa.repository.JpaRepository;import com.wtn.agriculture.inventory.model.ProcessedEvent;public interface ProcessedEventRepository extends JpaRepository<ProcessedEvent,String>{}

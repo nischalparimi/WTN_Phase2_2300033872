@@ -1,0 +1,2 @@
+CREATE TABLE notifications(id BIGINT NOT NULL AUTO_INCREMENT,user_id BIGINT NOT NULL,event_id VARCHAR(64) NOT NULL,type VARCHAR(40) NOT NULL,message VARCHAR(500) NOT NULL,order_id BIGINT NULL,product_id BIGINT NULL,is_read BOOLEAN NOT NULL DEFAULT FALSE,created_at TIMESTAMP(6) NOT NULL,PRIMARY KEY(id),CONSTRAINT uk_notification_event UNIQUE(event_id));
+CREATE TABLE processed_events(event_id VARCHAR(64) NOT NULL,processed_at TIMESTAMP(6) NOT NULL,PRIMARY KEY(event_id));

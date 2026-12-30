@@ -1,0 +1,2 @@
+CREATE TABLE sandbox_payments(id BIGINT NOT NULL AUTO_INCREMENT,order_id BIGINT NOT NULL,user_id BIGINT NOT NULL,status VARCHAR(24) NOT NULL,amount DECIMAL(14,2) NOT NULL,sandbox_reference VARCHAR(64) NOT NULL,created_at TIMESTAMP(6) NOT NULL,PRIMARY KEY(id),CONSTRAINT uk_sandbox_order UNIQUE(order_id),CONSTRAINT chk_sandbox_amount CHECK(amount>=0));
+CREATE TABLE processed_events(event_id VARCHAR(64) NOT NULL,processed_at TIMESTAMP(6) NOT NULL,PRIMARY KEY(event_id));

@@ -1,0 +1,30 @@
+server:
+  port: ${SAMPLE_SERVICE_PORT:8095}
+spring:
+  application:
+    name: sample-service
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+info:
+  app:
+    name: Agriculture Marketplace Foundation Sample Service
+    phase: Backend foundation

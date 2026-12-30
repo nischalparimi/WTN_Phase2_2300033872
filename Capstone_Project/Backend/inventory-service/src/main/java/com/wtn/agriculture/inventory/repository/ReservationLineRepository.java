@@ -1,0 +1,1 @@
+package com.wtn.agriculture.inventory.repository;import java.util.List;import org.springframework.data.jpa.repository.JpaRepository;import com.wtn.agriculture.inventory.model.ReservationLine;public interface ReservationLineRepository extends JpaRepository<ReservationLine,Long>{List<ReservationLine> findAllByReservationId(Long reservationId);}

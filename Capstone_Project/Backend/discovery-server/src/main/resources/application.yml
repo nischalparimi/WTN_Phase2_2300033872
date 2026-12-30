@@ -1,0 +1,25 @@
+server:
+  port: ${DISCOVERY_SERVER_PORT:8761}
+spring:
+  application:
+    name: discovery-server
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+info:
+  app:
+    name: Agriculture Marketplace Discovery Server
+    phase: Backend foundation

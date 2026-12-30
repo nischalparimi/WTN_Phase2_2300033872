@@ -1,0 +1,1 @@
+package com.wtn.agriculture.inventory.repository;import java.util.Optional;import org.springframework.data.jpa.repository.JpaRepository;import com.wtn.agriculture.inventory.model.StockReservation;public interface StockReservationRepository extends JpaRepository<StockReservation,Long>{Optional<StockReservation> findByOrderId(Long orderId);}

@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+mysql --protocol=socket -uroot -p"${MYSQL_ROOT_PASSWORD}" <<SQL
+CREATE DATABASE IF NOT EXISTS agri_farmer CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS agri_product CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS agri_inventory CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS agri_order CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS agri_payment CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS agri_notification CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+GRANT ALL PRIVILEGES ON agri_auth.* TO '${MYSQL_USER}'@'%';
+GRANT ALL PRIVILEGES ON agri_farmer.* TO '${MYSQL_USER}'@'%';
+GRANT ALL PRIVILEGES ON agri_product.* TO '${MYSQL_USER}'@'%';
+GRANT ALL PRIVILEGES ON agri_inventory.* TO '${MYSQL_USER}'@'%';
+GRANT ALL PRIVILEGES ON agri_order.* TO '${MYSQL_USER}'@'%';
+GRANT ALL PRIVILEGES ON agri_payment.* TO '${MYSQL_USER}'@'%';
+GRANT ALL PRIVILEGES ON agri_notification.* TO '${MYSQL_USER}'@'%';
+FLUSH PRIVILEGES;
+SQL

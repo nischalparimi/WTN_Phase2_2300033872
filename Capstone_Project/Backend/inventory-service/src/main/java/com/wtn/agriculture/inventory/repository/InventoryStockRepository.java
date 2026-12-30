@@ -1,0 +1,3 @@
+package com.wtn.agriculture.inventory.repository;
+import java.util.*;import jakarta.persistence.LockModeType;import org.springframework.data.jpa.repository.*;import org.springframework.data.repository.query.Param;import org.springframework.stereotype.Repository;import com.wtn.agriculture.inventory.model.InventoryStock;
+@Repository public interface InventoryStockRepository extends JpaRepository<InventoryStock,Long>{@Lock(LockModeType.PESSIMISTIC_WRITE)@Query("select s from InventoryStock s where s.productId=:id")Optional<InventoryStock> lockByProductId(@Param("id")Long id);List<InventoryStock> findAllByProductIdInOrderByProductId(Collection<Long> ids);Optional<InventoryStock> findByProductId(Long id);}

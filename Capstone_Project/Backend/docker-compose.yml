@@ -1,0 +1,55 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: agri-capstone-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${AGRI_MYSQL_ROOT_PASSWORD:?Set AGRI_MYSQL_ROOT_PASSWORD in Backend/.env}
+      MYSQL_DATABASE: agri_auth
+      MYSQL_USER: ${AGRI_MYSQL_USER:?Set AGRI_MYSQL_USER in Backend/.env}
+      MYSQL_PASSWORD: ${AGRI_MYSQL_PASSWORD:?Set AGRI_MYSQL_PASSWORD in Backend/.env}
+    ports:
+      - "127.0.0.1:3310:3306"
+    volumes:
+      - agri-capstone-mysql-data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping --silent -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+  kafka:
+    image: apache/kafka:4.1.2
+    container_name: agri-capstone-kafka
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9094,HOST://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://agri-capstone-kafka:9092,HOST://localhost:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@agri-capstone-kafka:9094
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    ports:
+      - "127.0.0.1:9093:9093"
+    volumes:
+      - agri-capstone-kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9093 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+volumes:
+  agri-capstone-mysql-data:
+    name: wtn-agri-capstone-mysql-data
+  agri-capstone-kafka-data:
+    name: wtn-agri-capstone-kafka-data

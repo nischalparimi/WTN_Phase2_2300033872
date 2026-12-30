@@ -1,0 +1,1 @@
+package com.wtn.agriculture.inventory.api;import jakarta.validation.constraints.Min;import jakarta.validation.constraints.NotNull;public record StockRequest(@NotNull Long productId,Long ownerUserId,@Min(0) int quantityOnHand,@Min(0) int lowStockThreshold){}

@@ -1,0 +1,1 @@
+package com.wtn.agriculture.order.repository;import java.util.List;import org.springframework.data.jpa.repository.JpaRepository;import com.wtn.agriculture.order.model.OrderLine;public interface OrderLineRepository extends JpaRepository<OrderLine,Long>{List<OrderLine> findAllByOrderId(Long id);}
